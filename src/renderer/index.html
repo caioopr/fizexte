@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Fizexte</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">▲ FIZEXTE</div>
+    <nav>
+      <button data-view="focus" class="nav-item active"><span data-i18n="nav.focus">Focus</span> <span id="nav-clock" class="nav-clock"></span></button>
+      <button data-view="timers" class="nav-item" data-i18n="nav.timers">Timers</button>
+      <button data-view="types" class="nav-item" data-i18n="nav.types">Types</button>
+      <button data-view="history" class="nav-item" data-i18n="nav.history">History</button>
+      <button data-view="stats" class="nav-item" data-i18n="nav.stats">Statistics</button>
+      <button data-view="options" class="nav-item" data-i18n="nav.options">Options</button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="link" data-action="options.openFolder" data-i18n="nav.openDataFolder">Open data folder</button>
+      <div id="data-dir" class="muted tiny"></div>
+    </div>
+  </aside>
+  <main id="view"></main>
+  <div id="modal" class="modal hidden"></div>
+  <div id="toasts"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

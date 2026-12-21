@@ -1,0 +1,333 @@
+{
+  "languageName": "Português (Brasil)",
+
+  "date": {
+    "weekdays": ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"],
+    "months": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    "long": "{weekday}, {day} {month} {year}",
+    "monthYear": "{month} {year}"
+  },
+
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "ok": "OK",
+    "close": "Fechar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "add": "Adicionar",
+    "loading": "Carregando…",
+    "nothingYet": "Nada ainda.",
+    "notPossible": "Não é possível",
+    "startFailed": "O Fizexte não conseguiu iniciar: {message}",
+    "count": {
+      "sessions": { "one": "{count} sessão", "other": "{count} sessões" },
+      "types": { "one": "{count} tipo", "other": "{count} tipos" },
+      "timers": { "one": "{count} timer", "other": "{count} timers" }
+    },
+    "andList": "{a}, {b} e {c}"
+  },
+
+  "nav": {
+    "focus": "Foco",
+    "timers": "Timers",
+    "types": "Tipos",
+    "history": "Histórico",
+    "stats": "Estatísticas",
+    "options": "Opções",
+    "openDataFolder": "Abrir pasta de dados"
+  },
+
+  "pager": {
+    "prev": "◀ Anterior",
+    "next": "Próxima ▶",
+    "range": "{first}–{last} de {total} · página {page}/{pages}"
+  },
+
+  "errors": {
+    "nameRequired": "Informe um nome.",
+    "pickType": "Escolha pelo menos um tipo.",
+    "pickTypeForSession": "Escolha pelo menos um tipo para esta sessão.",
+    "duration": "A duração deve ficar entre 1 e {max} minutos.",
+    "timerRunning": "Este timer está em andamento. Pare-o primeiro.",
+    "typeDuplicate": "Já existe um tipo com esse nome nesse lugar.",
+    "typeHasSubtypes": "{name} tem subtipos: {list}. Exclua ou mova esses subtipos primeiro.",
+    "typeInUse": "{name} é usado por: {list}. Remova-o desses timers primeiro."
+  },
+
+  "focus": {
+    "noTimersTitle": "Nenhum timer ainda",
+    "noTimersText": "Crie um timer primeiro e depois volte aqui para começar a plantar árvores.",
+    "goToTimers": "Ir para Timers",
+    "plantAndStart": "▶ Plantar e iniciar",
+    "todaySoFar": "Hoje até agora: {duration}",
+    "chooseTimer": "Escolha um timer",
+    "tasksForSession": "Tarefas desta sessão",
+    "countdownDescription": "Contagem regressiva de {minutes} minutos",
+    "stopwatchDescription": "Cronômetro: corre até você parar",
+    "minutesShort": "{minutes} min",
+    "stopwatch": "cronômetro",
+    "noType": "Sem tipo",
+    "editTypes": "Editar",
+    "remainingOf": "restantes de {duration}",
+    "elapsedStopwatch": "decorridos (cronômetro)",
+    "paused": "PAUSADO",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "finishEarly": "Concluir antes",
+    "giveUp": "Desistir",
+    "stopAndSave": "Parar e salvar",
+    "discard": "Descartar",
+    "fullscreen": "⛶ Tela cheia",
+    "fullscreenHint": "Timer em tela cheia",
+    "exitFullscreen": "Sair da tela cheia",
+    "showTasks": "Mostrar tarefas ({done}/{total})",
+    "hideTasks": "Ocultar tarefas ({done}/{total})",
+    "keyPause": "ESPAÇO pausar/continuar",
+    "keyTasks": "T mostrar/ocultar tarefas",
+    "keyExit": "ESC sair",
+    "confirmFinishTitle": "Concluir antes?",
+    "confirmFinishText": "A sessão será salva como concluída com o tempo gasto até agora.",
+    "confirmFinishButton": "Concluir",
+    "confirmGiveUpTitle": "Desistir?",
+    "confirmGiveUpText": "Sua árvore vai murchar. O tempo gasto até agora continua registrado como uma sessão abandonada.",
+    "confirmGiveUpButton": "Desistir",
+    "confirmDiscardTitle": "Descartar sessão?",
+    "confirmDiscardText": "Esta sessão de cronômetro não será salva.",
+    "confirmDiscardButton": "Descartar",
+    "draftTypesTitle": "Tipos desta sessão",
+    "draftTypesNote": "Muda só a próxima sessão. O timer mantém os próprios tipos.",
+    "sessionTypesTitle": "Tipos da sessão",
+    "summaryComplete": "Sessão concluída",
+    "summaryWithered": "A árvore murchou",
+    "summaryTasks": "{done} de {total} tarefas feitas",
+    "summaryNoTasks": "Nenhuma tarefa nesta sessão",
+    "summaryWitheredNote": "O tempo ainda conta, mas esta árvore não sobreviveu.",
+    "notifyTitle": "{timer} terminou",
+    "notifyBody": "{duration} · {types}. Uma nova árvore foi plantada."
+  },
+
+  "tasks": {
+    "title": "Tarefas da sessão",
+    "done": "{done}/{total} feitas",
+    "placeholder": "Adicionar uma tarefa…",
+    "empty": "Nenhuma tarefa ainda.",
+    "remove": "Remover tarefa"
+  },
+
+  "timers": {
+    "title": "Timers",
+    "new": "+ Novo timer",
+    "columns": { "name": "Nome", "types": "Tipos", "mode": "Modo", "duration": "Duração", "sessions": "Sessões", "total": "Total" },
+    "countdown": "Contagem regressiva",
+    "stopwatch": "Cronômetro",
+    "minutes": "{minutes} min",
+    "empty": "Nenhum timer ainda. Crie um para começar.",
+    "deleteTitle": "Excluir timer?",
+    "deleteText": "Excluir {name}? As sessões anteriores continuam registradas.",
+    "newTitle": "Novo timer",
+    "editTitle": "Editar timer",
+    "needTypeTitle": "Crie um tipo primeiro",
+    "needTypeText": "Todo timer pertence a pelo menos um tipo (ex.: Estudo, Trabalho). Crie um tipo primeiro.",
+    "form": {
+      "name": "Nome",
+      "namePlaceholder": "ex.: Pomodoro",
+      "types": "Tipos",
+      "mode": "Modo",
+      "countdown": "Contagem regressiva (duração fixa)",
+      "stopwatch": "Cronômetro (sem duração fixa)",
+      "minutes": "Duração (minutos)"
+    }
+  },
+
+  "types": {
+    "title": "Tipos",
+    "new": "+ Novo tipo",
+    "newSubtype": "+ Subtipo",
+    "inclSubtypes": "inclui subtipos",
+    "empty": "Nenhum tipo ainda.",
+    "deleted": "Tipo excluído",
+    "deletedName": "{name} (excluído)",
+    "newTitle": "Novo tipo",
+    "newSubtypeTitle": "Novo subtipo de {parent}",
+    "editTitle": "Editar tipo",
+    "editSubtypeTitle": "Editar subtipo",
+    "cantDeleteTitle": "Não é possível excluir este tipo",
+    "deleteTitle": "Excluir tipo?",
+    "deleteText": "Excluir {name}? As sessões anteriores mantêm o nome e continuam contando nas estatísticas.",
+    "createFirstTitle": "Crie um tipo primeiro",
+    "createFirstText": "Crie um tipo na página Tipos primeiro.",
+    "pickerHint": "Escolha um ou mais. Um subtipo também conta para o tipo principal nas estatísticas.",
+    "allTypes": "Todos os tipos",
+    "form": {
+      "name": "Nome",
+      "typePlaceholder": "ex.: Estudo",
+      "subtypePlaceholder": "ex.: Cibersegurança",
+      "parent": "Tipo principal",
+      "parentNone": "Nenhum (tipo principal)",
+      "parentLocked": "Este tipo tem subtipos, então continua sendo um tipo principal.",
+      "color": "Cor"
+    }
+  },
+
+  "history": {
+    "title": "Histórico",
+    "typesLabel": "Tipos:",
+    "editTypes": "Editar tipos",
+    "tasksButton": "Tarefas {done}/{total}",
+    "deleteHint": "Excluir sessão",
+    "completed": "concluída",
+    "gaveUp": "desistiu",
+    "planned": "planejado {duration}",
+    "stopwatch": "cronômetro",
+    "empty": "Nenhuma sessão ainda.",
+    "loadingMore": "Carregando mais… ({shown} de {total})",
+    "allShown": { "one": "{count} sessão exibida", "other": "Todas as {count} sessões exibidas" },
+    "deleteTitle": "Excluir sessão?",
+    "deleteText": "Isso remove a sessão e as tarefas dela para sempre.",
+    "sessionTypesTitle": "Tipos da sessão"
+  },
+
+  "stats": {
+    "title": "Estatísticas",
+    "allTime": "Total geral:",
+    "periods": { "today": "Hoje", "week": "Semana", "month": "Mês", "year": "Ano", "all": "Tudo", "custom": "Personalizado" },
+    "countAbandoned": "Contar abandonadas",
+    "only": "só {label}",
+    "inclSubtypes": "{label} (inclui subtipos)",
+    "timeFocused": "Tempo focado",
+    "sessions": "Sessões",
+    "completedGivenUp": "{completed} concluídas · {abandoned} abandonadas",
+    "avgSession": "Sessão média",
+    "best": "melhor: {title} ({duration})",
+    "tasksDone": "Tarefas feitas",
+    "completion": "{percent} concluídas",
+    "overTime": "Ao longo do tempo",
+    "noTime": "Nenhum tempo de foco neste período.",
+    "peak": "pico {duration}",
+    "coloredByFirst": "cor pelo primeiro tipo",
+    "byType": "Por tipo",
+    "byTimer": "Por timer",
+    "multiTypeNote": "Uma sessão com vários tipos conta inteira para cada um, então a soma pode passar de 100%.",
+    "forest": "Sua floresta",
+    "trees": { "one": "{count} árvore", "other": "{count} árvores" },
+    "showing": "(mostrando {count})",
+    "gaveUp": "desistiu",
+    "forestEmpty": "Conclua uma sessão para plantar sua primeira árvore."
+  },
+
+  "options": {
+    "title": "Opções",
+    "language": {
+      "title": "Idioma",
+      "label": "Idioma do app",
+      "note": "Vale para o app inteiro, inclusive diálogos e planilhas exportadas. Os nomes dos seus tipos e timers ficam como você escreveu."
+    },
+    "folder": {
+      "title": "Pasta de dados",
+      "envOverride": "Esta pasta foi definida pela variável de ambiente FIZEXTE_DATA_DIR, então não pode ser alterada aqui.",
+      "change": "Trocar pasta…",
+      "useDefault": "Usar pasta padrão",
+      "open": "Abrir pasta",
+      "note": "Seus dados ficam em types.json, timers.json, sessions.json e state.json. Você pode escolher uma pasta sincronizada (Dropbox, Nextcloud…), mas use o Fizexte em um computador por vez.",
+      "sessionRunningTitle": "Sessão em andamento",
+      "sessionRunningText": "Conclua ou pare a sessão em andamento antes de trocar a pasta de dados.",
+      "alreadyCurrent": "Essa já é a pasta de dados.",
+      "switchTitle": "Trocar pasta de dados",
+      "switchButton": "Trocar pasta",
+      "changed": "Pasta de dados alterada.",
+      "hasData": "Esta pasta já tem dados do Fizexte.",
+      "noData": "Esta pasta ainda não tem dados do Fizexte.",
+      "useExisting": "Abrir os dados do Fizexte que já estão nesta pasta",
+      "replaceExisting": "Substituir pelos meus dados atuais (é feito um backup dos dados de lá antes)",
+      "copyCurrent": "Copiar meus dados atuais para lá (a pasta antiga fica como está)",
+      "startFresh": "Começar do zero lá"
+    },
+    "export": {
+      "title": "Exportar",
+      "json": "Todos os dados. Dá para importar de volta depois.",
+      "csv": "Uma linha por sessão, com as tarefas.",
+      "xlsxTitle": "Excel .xlsx",
+      "xlsx": "Planilhas: Sessões, Tarefas, Por dia, Tipos, Timers.",
+      "done": "Exportado para {file}",
+      "show": "Mostrar"
+    },
+    "backups": {
+      "title": "Backups",
+      "now": "Fazer backup agora",
+      "openFolder": "Abrir pasta de backups",
+      "auto": "Fazer backup automático uma vez por dia (mantém os últimos 14)",
+      "note": "Os backups ficam na pasta backups/ dentro da pasta de dados. Também é feito um backup antes de cada importação ou restauração.",
+      "columns": { "date": "Data", "kind": "Tipo", "sessions": "Sessões", "size": "Tamanho" },
+      "kinds": { "manual": "Manual", "auto": "Automático", "preimport": "Antes de importar", "prerestore": "Antes de restaurar", "prereplace": "Antes de substituir" },
+      "restore": "Restaurar",
+      "empty": "Nenhum backup ainda.",
+      "created": "Backup criado.",
+      "restoreTitle": "Restaurar backup?",
+      "restoreText": "Seus tipos, timers e sessões serão substituídos pelos de {name}. Antes, é feito um backup dos seus dados atuais.",
+      "restored": "Backup restaurado.",
+      "deleteTitle": "Excluir backup?",
+      "deleteText": "Excluir {name} para sempre?"
+    },
+    "import": {
+      "title": "Importar",
+      "text": "Carregue uma exportação JSON ou um backup do Fizexte. Você escolhe se quer juntar com seus dados atuais ou substituí-los.",
+      "button": "Importar de arquivo…",
+      "cantImport": "Não é possível importar este arquivo",
+      "dialogTitle": "Importar dados",
+      "submit": "Importar",
+      "contains": "Contém {what}.",
+      "containsSaved": "Contém {what}, salvo em {date}.",
+      "merge": "Juntar: adicionar o que eu ainda não tenho",
+      "replace": "Substituir: meus tipos, timers e sessões passam a ser os do arquivo",
+      "backupFirst": "Antes, é feito um backup dos seus dados atuais.",
+      "replaced": "Substituído por {what}.",
+      "added": "Adicionado: {what}."
+    }
+  },
+
+  "main": {
+    "dialogs": {
+      "chooseFolder": "Escolha uma pasta para os dados do Fizexte",
+      "export": "Exportar {format}",
+      "import": "Importar dados do Fizexte",
+      "importFilter": "Exportação JSON ou backup do Fizexte"
+    },
+    "formats": { "json": "JSON", "csv": "CSV", "xlsx": "Pasta de trabalho do Excel" },
+    "errors": {
+      "dataDirFixed": "A pasta de dados foi definida pela variável de ambiente FIZEXTE_DATA_DIR.",
+      "cantWrite": "O Fizexte não consegue gravar em {dir}.",
+      "unknownFormat": "Formato de exportação desconhecido: {name}",
+      "invalidJson": "JSON inválido: {message}",
+      "unrecognised": "Arquivo não reconhecido.",
+      "notExport": "Não é uma exportação do Fizexte: eram esperadas listas de tipos, timers e sessões.",
+      "emptyFile": "O arquivo não tem tipos, timers nem sessões.",
+      "missingIds": "Alguns itens de {name} não têm id. Este arquivo é do Fizexte?",
+      "badSessions": "Algumas sessões não têm horário de início ou duração."
+    },
+    "export": {
+      "sheets": { "sessions": "Sessões", "tasks": "Tarefas", "daily": "Por dia", "types": "Tipos", "timers": "Timers" },
+      "columns": {
+        "date": "Data", "start": "Início", "end": "Fim", "timer": "Timer", "types": "Tipos", "mode": "Modo", "status": "Situação",
+        "plannedMin": "Planejado (min)", "durationMin": "Duração (min)", "durationH": "Duração (h)",
+        "tasksDone": "Tarefas feitas", "tasksTotal": "Total de tarefas", "tasks": "Tarefas",
+        "sessionStart": "Início da sessão", "task": "Tarefa", "done": "Feita",
+        "sessions": "Sessões", "completed": "Concluídas", "hours": "Horas",
+        "type": "Tipo", "parent": "Tipo principal", "color": "Cor", "hoursInclSubtypes": "Horas (inclui subtipos)", "minutes": "Minutos"
+      },
+      "status": { "completed": "concluída", "abandoned": "abandonada" },
+      "mode": { "countdown": "contagem regressiva", "stopwatch": "cronômetro" },
+      "yes": "sim",
+      "no": "não",
+      "deletedType": "Tipo excluído"
+    },
+    "defaults": {
+      "study": "Estudo",
+      "work": "Trabalho",
+      "reading": "Leitura",
+      "pomodoro": "Pomodoro",
+      "deepWork": "Foco profundo",
+      "freeReading": "Leitura livre"
+    }
+  }
+}

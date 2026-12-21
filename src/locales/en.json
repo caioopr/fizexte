@@ -1,0 +1,333 @@
+{
+  "languageName": "English",
+
+  "date": {
+    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "long": "{weekday}, {day} {month} {year}",
+    "monthYear": "{month} {year}"
+  },
+
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "add": "Add",
+    "loading": "Loading…",
+    "nothingYet": "Nothing yet.",
+    "notPossible": "Not possible",
+    "startFailed": "Fizexte failed to start: {message}",
+    "count": {
+      "sessions": { "one": "{count} session", "other": "{count} sessions" },
+      "types": { "one": "{count} type", "other": "{count} types" },
+      "timers": { "one": "{count} timer", "other": "{count} timers" }
+    },
+    "andList": "{a}, {b} and {c}"
+  },
+
+  "nav": {
+    "focus": "Focus",
+    "timers": "Timers",
+    "types": "Types",
+    "history": "History",
+    "stats": "Statistics",
+    "options": "Options",
+    "openDataFolder": "Open data folder"
+  },
+
+  "pager": {
+    "prev": "◀ Prev",
+    "next": "Next ▶",
+    "range": "{first}–{last} of {total} · page {page}/{pages}"
+  },
+
+  "errors": {
+    "nameRequired": "Please enter a name.",
+    "pickType": "Pick at least one type.",
+    "pickTypeForSession": "Pick at least one type for this session.",
+    "duration": "Duration must be between 1 and {max} minutes.",
+    "timerRunning": "This timer is running. Stop it first.",
+    "typeDuplicate": "A type with that name already exists there.",
+    "typeHasSubtypes": "{name} has subtypes: {list}. Delete or move them first.",
+    "typeInUse": "{name} is used by: {list}. Remove it from those timers first."
+  },
+
+  "focus": {
+    "noTimersTitle": "No timers yet",
+    "noTimersText": "Create a timer first, then come back here to start growing trees.",
+    "goToTimers": "Go to Timers",
+    "plantAndStart": "▶ Plant & start",
+    "todaySoFar": "Today so far: {duration}",
+    "chooseTimer": "Choose a timer",
+    "tasksForSession": "Tasks for this session",
+    "countdownDescription": "{minutes} minute countdown",
+    "stopwatchDescription": "Stopwatch: runs until you stop it",
+    "minutesShort": "{minutes} min",
+    "stopwatch": "stopwatch",
+    "noType": "No type",
+    "editTypes": "Edit",
+    "remainingOf": "remaining of {duration}",
+    "elapsedStopwatch": "elapsed (stopwatch)",
+    "paused": "PAUSED",
+    "pause": "Pause",
+    "resume": "Resume",
+    "finishEarly": "Finish early",
+    "giveUp": "Give up",
+    "stopAndSave": "Stop & save",
+    "discard": "Discard",
+    "fullscreen": "⛶ Full screen",
+    "fullscreenHint": "Full-screen timer",
+    "exitFullscreen": "Exit full screen",
+    "showTasks": "Show tasks ({done}/{total})",
+    "hideTasks": "Hide tasks ({done}/{total})",
+    "keyPause": "SPACE pause/resume",
+    "keyTasks": "T show/hide tasks",
+    "keyExit": "ESC exit",
+    "confirmFinishTitle": "Finish early?",
+    "confirmFinishText": "This session will be saved as completed with the time spent so far.",
+    "confirmFinishButton": "Finish",
+    "confirmGiveUpTitle": "Give up?",
+    "confirmGiveUpText": "Your tree will wither. The time spent so far is still recorded as an abandoned session.",
+    "confirmGiveUpButton": "Give up",
+    "confirmDiscardTitle": "Discard session?",
+    "confirmDiscardText": "This stopwatch session will not be saved.",
+    "confirmDiscardButton": "Discard",
+    "draftTypesTitle": "Types for this session",
+    "draftTypesNote": "Only changes the next session. The timer keeps its own types.",
+    "sessionTypesTitle": "Session types",
+    "summaryComplete": "Session complete",
+    "summaryWithered": "Tree withered",
+    "summaryTasks": "{done} of {total} tasks done",
+    "summaryNoTasks": "No tasks in this session",
+    "summaryWitheredNote": "The time still counts, but this tree did not survive.",
+    "notifyTitle": "{timer} finished",
+    "notifyBody": "{duration} · {types}. A new tree was planted."
+  },
+
+  "tasks": {
+    "title": "Session tasks",
+    "done": "{done}/{total} done",
+    "placeholder": "Add a task…",
+    "empty": "No tasks yet.",
+    "remove": "Remove task"
+  },
+
+  "timers": {
+    "title": "Timers",
+    "new": "+ New timer",
+    "columns": { "name": "Name", "types": "Types", "mode": "Mode", "duration": "Duration", "sessions": "Sessions", "total": "Total" },
+    "countdown": "Countdown",
+    "stopwatch": "Stopwatch",
+    "minutes": "{minutes} min",
+    "empty": "No timers yet. Create one to get started.",
+    "deleteTitle": "Delete timer?",
+    "deleteText": "Delete {name}? Past sessions keep their records.",
+    "newTitle": "New timer",
+    "editTitle": "Edit timer",
+    "needTypeTitle": "Create a type first",
+    "needTypeText": "Every timer belongs to at least one type (e.g. Study, Work). Create a type first.",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "e.g. Pomodoro",
+      "types": "Types",
+      "mode": "Mode",
+      "countdown": "Countdown (fixed length)",
+      "stopwatch": "Stopwatch (open-ended)",
+      "minutes": "Duration (minutes)"
+    }
+  },
+
+  "types": {
+    "title": "Types",
+    "new": "+ New type",
+    "newSubtype": "+ Subtype",
+    "inclSubtypes": "incl. subtypes",
+    "empty": "No types yet.",
+    "deleted": "Deleted type",
+    "deletedName": "{name} (deleted)",
+    "newTitle": "New type",
+    "newSubtypeTitle": "New subtype of {parent}",
+    "editTitle": "Edit type",
+    "editSubtypeTitle": "Edit subtype",
+    "cantDeleteTitle": "Can't delete this type",
+    "deleteTitle": "Delete type?",
+    "deleteText": "Delete {name}? Past sessions keep its name and still count in statistics.",
+    "createFirstTitle": "Create a type first",
+    "createFirstText": "Create a type on the Types page first.",
+    "pickerHint": "Pick one or more. A subtype also counts toward its parent in statistics.",
+    "allTypes": "All types",
+    "form": {
+      "name": "Name",
+      "typePlaceholder": "e.g. Study",
+      "subtypePlaceholder": "e.g. Cybersecurity",
+      "parent": "Parent type",
+      "parentNone": "None (top-level type)",
+      "parentLocked": "This type has subtypes, so it stays top-level.",
+      "color": "Color"
+    }
+  },
+
+  "history": {
+    "title": "History",
+    "typesLabel": "Types:",
+    "editTypes": "Edit types",
+    "tasksButton": "Tasks {done}/{total}",
+    "deleteHint": "Delete session",
+    "completed": "completed",
+    "gaveUp": "gave up",
+    "planned": "planned {duration}",
+    "stopwatch": "stopwatch",
+    "empty": "No sessions yet.",
+    "loadingMore": "Loading more… ({shown} of {total})",
+    "allShown": { "one": "{count} session shown", "other": "All {count} sessions shown" },
+    "deleteTitle": "Delete session?",
+    "deleteText": "This permanently removes the session and its tasks.",
+    "sessionTypesTitle": "Session types"
+  },
+
+  "stats": {
+    "title": "Statistics",
+    "allTime": "All-time:",
+    "periods": { "today": "Today", "week": "Week", "month": "Month", "year": "Year", "all": "All time", "custom": "Custom" },
+    "countAbandoned": "Count abandoned",
+    "only": "only {label}",
+    "inclSubtypes": "{label} (incl. subtypes)",
+    "timeFocused": "Time focused",
+    "sessions": "Sessions",
+    "completedGivenUp": "{completed} completed · {abandoned} given up",
+    "avgSession": "Avg session",
+    "best": "best: {title} ({duration})",
+    "tasksDone": "Tasks done",
+    "completion": "{percent} completion",
+    "overTime": "Over time",
+    "noTime": "No focus time in this period.",
+    "peak": "peak {duration}",
+    "coloredByFirst": "colored by first type",
+    "byType": "By type",
+    "byTimer": "By timer",
+    "multiTypeNote": "A session with several types counts fully toward each one, so these can add up to more than 100%.",
+    "forest": "Your forest",
+    "trees": { "one": "{count} tree", "other": "{count} trees" },
+    "showing": "(showing {count})",
+    "gaveUp": "gave up",
+    "forestEmpty": "Complete a session to plant your first tree."
+  },
+
+  "options": {
+    "title": "Options",
+    "language": {
+      "title": "Language",
+      "label": "App language",
+      "note": "Applies to the whole app, including dialogs and exported spreadsheets. Your own type and timer names stay as you wrote them."
+    },
+    "folder": {
+      "title": "Data folder",
+      "envOverride": "This folder is set by the FIZEXTE_DATA_DIR environment variable, so it can't be changed here.",
+      "change": "Change folder…",
+      "useDefault": "Use default folder",
+      "open": "Open folder",
+      "note": "Your data is stored as types.json, timers.json, sessions.json and state.json. You can pick a synced folder (Dropbox, Nextcloud…), but only run Fizexte on one computer at a time.",
+      "sessionRunningTitle": "Session running",
+      "sessionRunningText": "Finish or stop the running session before changing the data folder.",
+      "alreadyCurrent": "That is already the data folder.",
+      "switchTitle": "Change data folder",
+      "switchButton": "Switch folder",
+      "changed": "Data folder changed.",
+      "hasData": "This folder already has Fizexte data.",
+      "noData": "This folder has no Fizexte data yet.",
+      "useExisting": "Open the Fizexte data that is already in this folder",
+      "replaceExisting": "Replace it with my current data (the data there is backed up first)",
+      "copyCurrent": "Copy my current data there (the old folder stays as it is)",
+      "startFresh": "Start with fresh data there"
+    },
+    "export": {
+      "title": "Export",
+      "json": "All data. You can import it back later.",
+      "csv": "One row per session, with its tasks.",
+      "xlsxTitle": "Excel .xlsx",
+      "xlsx": "Sheets: Sessions, Tasks, Daily, Types, Timers.",
+      "done": "Exported to {file}",
+      "show": "Show"
+    },
+    "backups": {
+      "title": "Backups",
+      "now": "Back up now",
+      "openFolder": "Open backups folder",
+      "auto": "Back up automatically once a day (keeps the last 14)",
+      "note": "Backups are saved in the backups/ folder inside the data folder. A backup is also made before every import or restore.",
+      "columns": { "date": "Date", "kind": "Kind", "sessions": "Sessions", "size": "Size" },
+      "kinds": { "manual": "Manual", "auto": "Automatic", "preimport": "Before import", "prerestore": "Before restore", "prereplace": "Before replace" },
+      "restore": "Restore",
+      "empty": "No backups yet.",
+      "created": "Backup created.",
+      "restoreTitle": "Restore backup?",
+      "restoreText": "Your types, timers and sessions will be replaced with the ones in {name}. Your current data is backed up first.",
+      "restored": "Backup restored.",
+      "deleteTitle": "Delete backup?",
+      "deleteText": "Permanently delete {name}?"
+    },
+    "import": {
+      "title": "Import",
+      "text": "Load a Fizexte JSON export or backup. You can choose to merge it with your current data or replace it.",
+      "button": "Import from file…",
+      "cantImport": "Can't import this file",
+      "dialogTitle": "Import data",
+      "submit": "Import",
+      "contains": "Contains {what}.",
+      "containsSaved": "Contains {what}, saved {date}.",
+      "merge": "Merge: add anything I don't already have",
+      "replace": "Replace: my types, timers and sessions become the file's",
+      "backupFirst": "A backup of your current data is made first.",
+      "replaced": "Replaced with {what}.",
+      "added": "Added {what}."
+    }
+  },
+
+  "main": {
+    "dialogs": {
+      "chooseFolder": "Choose a folder for Fizexte data",
+      "export": "Export {format}",
+      "import": "Import Fizexte data",
+      "importFilter": "Fizexte JSON export or backup"
+    },
+    "formats": { "json": "JSON", "csv": "CSV", "xlsx": "Excel workbook" },
+    "errors": {
+      "dataDirFixed": "The data folder is fixed by the FIZEXTE_DATA_DIR environment variable.",
+      "cantWrite": "Fizexte can't write to {dir}.",
+      "unknownFormat": "Unknown export format: {name}",
+      "invalidJson": "Not valid JSON: {message}",
+      "unrecognised": "Unrecognised file.",
+      "notExport": "Not a Fizexte export: expected lists of types, timers and sessions.",
+      "emptyFile": "The file contains no types, timers or sessions.",
+      "missingIds": "Some {name} entries have no id. Is this a Fizexte file?",
+      "badSessions": "Some sessions are missing a start time or duration."
+    },
+    "export": {
+      "sheets": { "sessions": "Sessions", "tasks": "Tasks", "daily": "Daily", "types": "Types", "timers": "Timers" },
+      "columns": {
+        "date": "Date", "start": "Start", "end": "End", "timer": "Timer", "types": "Types", "mode": "Mode", "status": "Status",
+        "plannedMin": "Planned (min)", "durationMin": "Duration (min)", "durationH": "Duration (h)",
+        "tasksDone": "Tasks done", "tasksTotal": "Tasks total", "tasks": "Tasks",
+        "sessionStart": "Session start", "task": "Task", "done": "Done",
+        "sessions": "Sessions", "completed": "Completed", "hours": "Hours",
+        "type": "Type", "parent": "Parent", "color": "Color", "hoursInclSubtypes": "Hours (incl. subtypes)", "minutes": "Minutes"
+      },
+      "status": { "completed": "completed", "abandoned": "abandoned" },
+      "mode": { "countdown": "countdown", "stopwatch": "stopwatch" },
+      "yes": "yes",
+      "no": "no",
+      "deletedType": "Deleted type"
+    },
+    "defaults": {
+      "study": "Study",
+      "work": "Work",
+      "reading": "Reading",
+      "pomodoro": "Pomodoro",
+      "deepWork": "Deep work",
+      "freeReading": "Free reading"
+    }
+  }
+}
