@@ -205,7 +205,7 @@ For installation and a visual tour, see the [README](../README.md).
   - Trees of sessions you gave up are withered.
 - The heading counts the trees of completed sessions.
 - **Hovering a tree** shows its date and start time, the timer, its types, the duration, and "gave up" when it withered.
-- Up to 400 trees are drawn (the heading then says how many are shown). The forest scrolls inside its box.
+- Trees appear in date order, oldest first. Up to the 400 most recent sessions are drawn (the heading then says how many are shown). The forest scrolls inside its box.
 
 ## 10. Options
 
@@ -369,7 +369,7 @@ The data folder is `~/.config/Fizexte/data` unless you choose another one. The `
 | Delete a type | Not while it has subtypes or timers use it |
 | Delete a timer | Not while it is running |
 | Automatic backups kept | 14 |
-| Trees drawn in the forest | 400 per period |
+| Trees drawn in the forest | The 400 most recent per period |
 
 ## 17. Privacy and security
 

@@ -73,7 +73,7 @@ export class StatsModel {
       typeRows: this.#typeRows(sessions),
       timerRows: this.#timerRows(sessions),
       ...timeline,
-      forest: sessions.slice(0, MAX_FOREST_TREES).map((s) => ({
+      forest: this.#newestInDateOrder(sessions, MAX_FOREST_TREES).map((s) => ({
         title: `${s.timerName} · ${s.typeNames.join(', ')}`,
         date: formatDateTime(new Date(s.startedAt)),
         seconds: s.durationSec,
@@ -84,6 +84,11 @@ export class StatsModel {
       trees: sessions.filter((s) => s.status === STATUS.completed).length,
       forestTruncated: sessions.length > MAX_FOREST_TREES,
     };
+  }
+
+  /** The `limit` most recent sessions, oldest first (stored order isn't always by date, e.g. after a merge import). */
+  #newestInDateOrder(sessions, limit) {
+    return [...sessions].sort((a, b) => a.startedAt.localeCompare(b.startedAt)).slice(-limit);
   }
 
   /**
