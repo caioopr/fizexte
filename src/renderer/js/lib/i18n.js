@@ -22,8 +22,8 @@ export const currentLanguage = () => current?.language ?? 'en';
 /** [{ code, name }] of every language the app ships with. */
 export const availableLanguages = () => current?.languages ?? [];
 
-/** "3 sessions", "1 type"… for kind = sessions | types | timers. */
+/** "3 sessions", "1 type"… for kind = sessions | types | timers | tasks. */
 export const countOf = (kind, count) => t(`common.count.${kind}`, { count });
 
-/** "a, b and c" */
-export const andList = (a, b, c) => t('common.andList', { a, b, c });
+/** "a, b and c", for two or more items */
+export const andList = (...items) => t('common.andList', { list: items.slice(0, -1).join(', '), last: items.at(-1) });

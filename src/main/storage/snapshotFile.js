@@ -1,5 +1,5 @@
 'use strict';
-const { CONTENT } = require('./defaults');
+const { CONTENT, OPTIONAL_CONTENT } = require('./defaults');
 const { readJsonFile } = require('../util/files');
 const { t } = require('../i18n');
 
@@ -7,8 +7,9 @@ const hasId = (item) => item && typeof item === 'object' && typeof item.id === '
 const isSession = (s) => typeof s.startedAt === 'string' && typeof s.durationSec === 'number';
 
 /**
- * Reads and validates a Fizexte export/backup ({ types, timers, sessions }).
+ * Reads and validates a Fizexte export/backup ({ types, timers, sessions, tasks }).
  * A bare sessions.json array is accepted too. Throws a readable Error when invalid.
+ * `snapshot.absent` names the optional lists the file doesn't have (they come back empty).
  */
 function parseSnapshotFile(file) {
   let raw;
@@ -20,7 +21,7 @@ function parseSnapshotFile(file) {
   if (Array.isArray(raw)) raw = { sessions: raw };
   if (!raw || typeof raw !== 'object') throw new Error(t('main.errors.unrecognised'));
 
-  const snapshot = { createdAt: raw.createdAt || null };
+  const snapshot = { createdAt: raw.createdAt || null, absent: OPTIONAL_CONTENT.filter((name) => raw[name] === undefined) };
   for (const name of CONTENT) snapshot[name] = raw[name] ?? [];
 
   if (!CONTENT.every((name) => Array.isArray(snapshot[name]))) {

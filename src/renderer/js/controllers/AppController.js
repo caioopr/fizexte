@@ -10,6 +10,7 @@ import { NavView } from '../views/NavView.js';
 import { typePicker } from '../views/forms.js';
 import { FocusController } from './FocusController.js';
 import { TaskController } from './TaskController.js';
+import { TaskListController } from './TaskListController.js';
 import { TimersController } from './TimersController.js';
 import { TypesController } from './TypesController.js';
 import { HistoryController } from './HistoryController.js';
@@ -26,6 +27,7 @@ const AFTER_RELOAD_KEY = 'fizexte-after-reload';
  * Event routing uses data attributes named "<controller>.<handler>":
  *   data-action  → controller.actions[handler](element)   (click)
  *   data-change  → controller.changes[handler](element)   (change)
+ *   data-input   → controller.inputs[handler](element)    (every keystroke)
  *   data-form    → controller.forms[handler](form)        (submit)
  *   data-view    → navigate to that page
  */
@@ -40,6 +42,7 @@ export class AppController {
     this.controllers = {
       focus: new FocusController(this),
       tasks: new TaskController(this),
+      taskList: new TaskListController(this),
       timers: new TimersController(this),
       types: new TypesController(this),
       history: new HistoryController(this),
@@ -81,9 +84,11 @@ export class AppController {
     document.body.classList.toggle('fs-mode', focus.fullscreen);
     const scrollTop = this.root.scrollTop;
     const innerScroll = this.#saveInnerScroll();
+    const fields = this.#saveFields();
     this.root.innerHTML = focus.fullscreen ? focus.renderFullscreen() : this.controllers[this.page].render();
     this.root.scrollTop = scrollTop;
     this.#restoreInnerScroll(innerScroll);
+    this.#restoreFields(fields);
     this.nav.setActive(this.page);
     if (!focus.fullscreen) this.controllers[this.page].afterRender?.(this.root);
     focus.tick();
@@ -107,6 +112,27 @@ export class AppController {
       const before = saved.get(el.dataset.scroll);
       if (!before) continue;
       el.scrollTop = before.atEnd && el.hasAttribute('data-scroll-stick') ? el.scrollHeight : before.top;
+    }
+  }
+
+  /** Fields marked data-keep="<key>" keep their text, focus and cursor when the page re-renders while someone is typing. */
+  #saveFields() {
+    return [...this.root.querySelectorAll('[data-keep]')].map((el) => ({
+      key: el.dataset.keep,
+      value: el.value,
+      focused: el === document.activeElement,
+      selection: [el.selectionStart, el.selectionEnd],
+    }));
+  }
+
+  #restoreFields(saved) {
+    for (const { key, value, focused, selection } of saved) {
+      const el = this.root.querySelector(`[data-keep="${key}"]`);
+      if (!el) continue;
+      el.value = value;
+      if (!focused) continue;
+      el.focus({ preventScroll: true });
+      el.setSelectionRange(...selection);
     }
   }
 
@@ -161,6 +187,10 @@ export class AppController {
     document.addEventListener('change', (e) => {
       const el = e.target.closest('[data-change]');
       if (el) this.#dispatch('changes', el.dataset.change, el);
+    });
+    document.addEventListener('input', (e) => {
+      const el = e.target.closest('[data-input]');
+      if (el) this.#dispatch('inputs', el.dataset.input, el);
     });
     document.addEventListener('submit', (e) => {
       const form = e.target.closest('[data-form]');

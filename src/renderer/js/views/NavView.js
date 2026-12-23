@@ -12,8 +12,10 @@ export class NavView {
     document.querySelectorAll('.nav-item').forEach((item) => item.classList.toggle('active', item.dataset.view === view));
   }
 
-  setClock(text) {
-    $('#nav-clock').textContent = text;
+  setClock(text, resting = false) {
+    const clock = $('#nav-clock');
+    clock.textContent = text;
+    clock.classList.toggle('resting', resting);
   }
 
   setDataDir(path) {

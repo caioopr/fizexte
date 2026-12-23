@@ -1,7 +1,7 @@
 import { api } from '../services/api.js';
 import { migrate } from './migrations.js';
 
-export const COLLECTIONS = ['types', 'timers', 'sessions', 'state'];
+export const COLLECTIONS = ['types', 'timers', 'sessions', 'tasks', 'state'];
 
 /**
  * In-memory copy of the JSON files. Models mutate it, then call save(),
@@ -11,6 +11,7 @@ export class Database extends EventTarget {
   types = [];
   timers = [];
   sessions = [];
+  tasks = []; // the task list (session tasks live in their session)
   state = {};
 
   async load() {

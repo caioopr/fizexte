@@ -1,5 +1,5 @@
 'use strict';
-// Builds a realistic, repeatable demo data set (types, subtypes, timers, ~4 months of sessions with tasks).
+// Builds a realistic, repeatable demo data set (types, subtypes, timers, ~4 months of sessions with tasks, a task list).
 
 const DAYS = 120;
 const MINUTE = 60 * 1000;
@@ -47,9 +47,9 @@ const TYPES = [
 
 // weekday/weekend weights control how often each timer is used
 const TIMERS = [
-  { id: 'demo-t-pomodoro', name: 'Pomodoro', typeIds: ['demo-study'], mode: 'countdown', minutes: 25, weekday: 3, weekend: 2,
+  { id: 'demo-t-pomodoro', name: 'Pomodoro', typeIds: ['demo-study'], mode: 'countdown', minutes: 25, rounds: 3, restMinutes: 5, weekday: 3, weekend: 2,
     tasks: ['Review lecture notes', 'Summarise chapter 4', 'Flashcards: 30 cards', 'Practice exam questions', 'Clean up notes', 'Watch lecture recording'] },
-  { id: 'demo-t-cyber', name: 'Cyber lab', typeIds: ['demo-study-cyber'], mode: 'countdown', minutes: 50, weekday: 3, weekend: 3,
+  { id: 'demo-t-cyber', name: 'Cyber lab', typeIds: ['demo-study-cyber'], mode: 'countdown', minutes: 50, rounds: 2, restMinutes: 10, weekday: 3, weekend: 3,
     tasks: ['Nmap scan of lab network', 'Read OWASP Top 10: injection', 'TryHackMe room', 'Write up findings', 'Wireshark capture analysis', 'Configure firewall rules', 'Study TLS handshake', 'Practice privilege escalation'] },
   { id: 'demo-t-math', name: 'Math drills', typeIds: ['demo-study-math'], mode: 'countdown', minutes: 30, weekday: 2, weekend: 1,
     tasks: ['Linear algebra: eigenvalues', '10 probability exercises', 'Review proofs', 'Calculus problem set', 'Discrete math: graphs'] },
@@ -65,6 +65,13 @@ const TIMERS = [
     tasks: ['Finish chapter', 'Read 30 pages', 'Start new book'] },
   { id: 'demo-t-yoga', name: 'Yoga', typeIds: ['demo-exercise'], mode: 'countdown', minutes: 20, weekday: 1, weekend: 2,
     tasks: ['Sun salutations', 'Stretching routine', 'Breathing exercise'] },
+];
+
+// the task list: kept for later, newest last
+const TASK_LIST = [
+  ['Renew library card', true], ['Compare note-taking apps', true], ['Book a physio appointment', false],
+  ['Read chapter 7: public-key cryptography', false], ['Set up a home lab VM', false], ['Prepare slides for the team demo', false],
+  ['Finish SQL injection lab', false], ['Outline the article on password managers', false], ['Plan next month\'s study schedule', false],
 ];
 
 /* ───────── generation ───────── */
@@ -102,27 +109,36 @@ function sessionsForDay(random, day, now, counter) {
 
   const sessions = [];
   let cursor = new Date(day.getFullYear(), day.getMonth(), day.getDate(), random.int(7, 10), random.pick([0, 15, 30, 45])).getTime();
-  for (let i = 0; i < count; i++) {
+  const bedtime = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 21).getTime();
+  for (let i = 0; i < count && cursor < bedtime; i++) {
     const timer = random.weighted(weights);
-    const { status, durationSec } = playSession(random, timer);
-    const start = cursor;
-    const end = start + durationSec * 1000;
-    if (end > now) break; // nothing in the future
-    sessions.push({
-      id: `demo-s-${counter.next++}`,
-      timerId: timer.id,
-      timerName: timer.name,
-      typeIds: [...timer.typeIds],
-      typeNames: timer.typeIds.map(typeLabel),
-      mode: timer.mode,
-      plannedSec: timer.mode === 'countdown' ? timer.minutes * 60 : 0,
-      startedAt: new Date(start).toISOString(),
-      endedAt: new Date(end).toISOString(),
-      durationSec,
-      status,
-      tasks: makeTasks(random, timer, status === 'completed'),
-    });
-    cursor = end + random.int(5, 75) * MINUTE; // break before the next one
+    const { rounds = 1 } = timer;
+    const seriesId = `demo-series-${counter.next}`;
+    for (let round = 1; round <= rounds; round++) {
+      const { status, durationSec } = playSession(random, timer);
+      const start = cursor;
+      const end = start + durationSec * 1000;
+      if (end > now) return sessions; // nothing in the future
+      sessions.push({
+        id: `demo-s-${counter.next++}`,
+        timerId: timer.id,
+        timerName: timer.name,
+        typeIds: [...timer.typeIds],
+        typeNames: timer.typeIds.map(typeLabel),
+        mode: timer.mode,
+        plannedSec: timer.mode === 'countdown' ? timer.minutes * 60 : 0,
+        startedAt: new Date(start).toISOString(),
+        endedAt: new Date(end).toISOString(),
+        durationSec,
+        status,
+        tasks: makeTasks(random, timer, status === 'completed'),
+        ...(rounds > 1 && { series: { id: seriesId, round, rounds } }),
+      });
+      cursor = end;
+      if (status === 'abandoned') break; // giving up ends the series
+      if (round < rounds) cursor += timer.restMinutes * MINUTE;
+    }
+    cursor += random.int(5, 75) * MINUTE; // break before the next one
   }
   return sessions;
 }
@@ -138,12 +154,15 @@ function generateDemoData({ now = new Date(), seed = 2026 } = {}) {
 
   return {
     types: TYPES,
-    timers: TIMERS.map(({ id, name, typeIds, mode, minutes }) => ({ id, name, typeIds, mode, minutes })),
+    timers: TIMERS.map(({ id, name, typeIds, mode, minutes, rounds = 1, restMinutes = 5 }) => ({ id, name, typeIds, mode, minutes, rounds, restMinutes })),
     sessions,
+    tasks: TASK_LIST.map(([text, done], i) => ({
+      id: `demo-task-${i + 1}`, text, done, createdAt: new Date(now.getTime() - (TASK_LIST.length - i) * 2 * 24 * 60 * MINUTE).toISOString(),
+    })),
     state: {
       selectedTimerId: 'demo-t-cyber',
       draftTasks: [
-        { id: 'demo-draft-1', text: 'Finish SQL injection lab', done: false },
+        { id: 'demo-draft-1', text: 'Finish SQL injection lab', done: false, taskId: 'demo-task-7' },
         { id: 'demo-draft-2', text: 'Write notes on prepared statements', done: false },
       ],
       active: null,

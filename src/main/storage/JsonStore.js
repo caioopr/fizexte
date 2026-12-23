@@ -63,11 +63,18 @@ class JsonStore {
     return snap;
   }
 
-  /** Writes snapshot content. 'replace' overwrites; 'merge' only adds items whose id is new. Returns counts written/added. */
+  /**
+   * Writes snapshot content. 'replace' overwrites; 'merge' only adds items whose id is new;
+   * lists the file doesn't have (snapshot.absent) are left alone. Returns counts written/added.
+   */
   apply(snapshot, mode) {
     const counts = {};
     for (const name of CONTENT) {
       const incoming = snapshot[name];
+      if (snapshot.absent?.includes(name)) {
+        counts[name] = 0;
+        continue;
+      }
       if (mode === 'replace') {
         this.write(name, incoming);
         counts[name] = incoming.length;

@@ -53,7 +53,8 @@ function createWindow() {
     icon: ICON, // window and taskbar icon on Linux and Windows (macOS takes the bundle's)
     backgroundColor: '#e6dfc8',
     autoHideMenuBar: true,
-    webPreferences: { preload: PRELOAD, contextIsolation: true, nodeIntegration: false },
+    // no background throttling: a series must move on in time even when the window is minimised
+    webPreferences: { preload: PRELOAD, contextIsolation: true, nodeIntegration: false, backgroundThrottling: false },
   });
   win.loadFile(RENDERER);
 }

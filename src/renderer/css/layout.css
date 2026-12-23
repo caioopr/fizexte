@@ -11,6 +11,7 @@
 .nav-item.active::before { content: "> "; }
 .nav-item:active { transform: none; }
 .nav-clock { font-size: 12px; background: var(--green); color: #fff; padding: 1px 6px; margin-left: auto; }
+.nav-clock.resting { background: var(--yellow); color: var(--ink); }
 .nav-clock:empty { display: none; }
 .sidebar-foot { margin-top: auto; padding: 10px; }
 .sidebar-foot .link { color: var(--yellow); }

@@ -23,13 +23,15 @@
     "count": {
       "sessions": { "one": "{count} sessão", "other": "{count} sessões" },
       "types": { "one": "{count} tipo", "other": "{count} tipos" },
-      "timers": { "one": "{count} timer", "other": "{count} timers" }
+      "timers": { "one": "{count} timer", "other": "{count} timers" },
+      "tasks": { "one": "{count} tarefa", "other": "{count} tarefas" }
     },
-    "andList": "{a}, {b} e {c}"
+    "andList": "{list} e {last}"
   },
 
   "nav": {
     "focus": "Foco",
+    "taskList": "Tarefas",
     "timers": "Timers",
     "types": "Tipos",
     "history": "Histórico",
@@ -49,10 +51,27 @@
     "pickType": "Escolha pelo menos um tipo.",
     "pickTypeForSession": "Escolha pelo menos um tipo para esta sessão.",
     "duration": "A duração deve ficar entre 1 e {max} minutos.",
+    "rounds": "O número de sessões seguidas deve ficar entre 1 e {max}.",
+    "rest": "O descanso deve ficar entre 0 e {max} minutos.",
+    "taskRequired": "Escreva a tarefa.",
+    "taskDuplicate": "Essa tarefa já está na lista.",
+    "pickTask": "Escolha pelo menos uma tarefa.",
     "timerRunning": "Este timer está em andamento. Pare-o primeiro.",
     "typeDuplicate": "Já existe um tipo com esse nome nesse lugar.",
     "typeHasSubtypes": "{name} tem subtipos: {list}. Exclua ou mova esses subtipos primeiro.",
     "typeInUse": "{name} é usado por: {list}. Remova-o desses timers primeiro."
+  },
+
+  "plan": {
+    "single": "{minutes} min",
+    "series": "{rounds} × {minutes} min",
+    "rest": "descanso de {minutes} min",
+    "noRest": "sem descanso",
+    "form": {
+      "minutes": "Duração de cada sessão (minutos)",
+      "rounds": "Sessões seguidas",
+      "rest": "Descanso entre sessões (minutos, 0 para nenhum)"
+    }
   },
 
   "focus": {
@@ -65,10 +84,17 @@
     "tasksForSession": "Tarefas desta sessão",
     "countdownDescription": "Contagem regressiva de {minutes} minutos",
     "stopwatchDescription": "Cronômetro: corre até você parar",
-    "minutesShort": "{minutes} min",
+    "seriesDescription": "{plan}, {rest} · {total} no total",
     "stopwatch": "cronômetro",
     "noType": "Sem tipo",
     "editTypes": "Editar",
+    "round": "Sessão {round} de {rounds}",
+    "nextRound": "A seguir: sessão {round} de {rounds}",
+    "restTitle": "Descanso",
+    "restOver": "O descanso acabou",
+    "skipRest": "Pular descanso",
+    "startNext": "▶ Iniciar próxima sessão",
+    "endSeries": "Encerrar série",
     "remainingOf": "restantes de {duration}",
     "elapsedStopwatch": "decorridos (cronômetro)",
     "paused": "PAUSADO",
@@ -89,22 +115,37 @@
     "confirmFinishTitle": "Concluir antes?",
     "confirmFinishText": "A sessão será salva como concluída com o tempo gasto até agora.",
     "confirmFinishButton": "Concluir",
+    "finishContinue": "Continuar a série",
+    "finishEndSeries": "Encerrar a série aqui",
     "confirmGiveUpTitle": "Desistir?",
     "confirmGiveUpText": "Sua árvore vai murchar. O tempo gasto até agora continua registrado como uma sessão abandonada.",
+    "confirmGiveUpSeriesText": "Sua árvore vai murchar e a série termina aqui. O tempo gasto até agora continua registrado como uma sessão abandonada.",
     "confirmGiveUpButton": "Desistir",
     "confirmDiscardTitle": "Descartar sessão?",
     "confirmDiscardText": "Esta sessão de cronômetro não será salva.",
     "confirmDiscardButton": "Descartar",
+    "confirmEndSeriesTitle": "Encerrar a série?",
+    "confirmEndSeriesText": "As sessões que você concluiu estão salvas. As que faltam não vão começar.",
+    "draftPlanTitle": "Duração desta sessão",
+    "draftPlanNote": "Muda só a próxima sessão. O timer mantém as próprias configurações.",
     "draftTypesTitle": "Tipos desta sessão",
     "draftTypesNote": "Muda só a próxima sessão. O timer mantém os próprios tipos.",
     "sessionTypesTitle": "Tipos da sessão",
     "summaryComplete": "Sessão concluída",
+    "summarySeriesComplete": "Série concluída",
+    "summarySeriesEnded": "Série encerrada",
+    "summaryRounds": "{completed} de {rounds} sessões concluídas",
     "summaryWithered": "A árvore murchou",
     "summaryTasks": "{done} de {total} tarefas feitas",
     "summaryNoTasks": "Nenhuma tarefa nesta sessão",
     "summaryWitheredNote": "O tempo ainda conta, mas esta árvore não sobreviveu.",
     "notifyTitle": "{timer} terminou",
-    "notifyBody": "{duration} · {types}. Uma nova árvore foi plantada."
+    "notifyBody": "{duration} · {types}. Uma nova árvore foi plantada.",
+    "notifySeriesBody": "{duration} na série · {types}.",
+    "notifyRoundTitle": "{timer}: sessão {round} de {rounds} terminou",
+    "notifyRest": "Hora de descansar por {duration}.",
+    "notifyRoundStarts": "A sessão {round} de {rounds} começa agora.",
+    "notifyRoundWaits": "A sessão {round} de {rounds} começa quando você quiser."
   },
 
   "tasks": {
@@ -113,8 +154,32 @@
     "placeholder": "Adicionar uma tarefa…",
     "empty": "Nenhuma tarefa ainda.",
     "remove": "Remover tarefa",
+    "pick": "+ Da lista",
+    "pickTitle": "Adicionar da lista de tarefas",
+    "pickSearch": "Buscar tarefas",
+    "pickEmpty": "Não há tarefas em aberto para adicionar. Escreva algumas na página Tarefas primeiro.",
+    "addedToCurrent": { "one": "{count} tarefa adicionada à sessão atual.", "other": "{count} tarefas adicionadas à sessão atual." },
     "carry": { "one": "Levar {count} tarefa à próxima sessão", "other": "Levar {count} tarefas à próxima sessão" },
     "carried": { "one": "{count} tarefa adicionada à próxima sessão.", "other": "{count} tarefas adicionadas à próxima sessão." }
+  },
+
+  "taskList": {
+    "title": "Tarefas",
+    "open": "{count} em aberto",
+    "placeholder": "Escreva uma tarefa para depois…",
+    "note": "Guarde tarefas aqui até precisar delas e então adicione-as a uma sessão. Marcar uma tarefa na sessão também a marca aqui.",
+    "search": "Buscar tarefas…",
+    "filters": { "open": "Em aberto", "done": "Feitas", "all": "Todas" },
+    "addToNext": "+ Próxima sessão",
+    "addToCurrent": "+ Sessão atual",
+    "added": "Na sessão",
+    "noMatch": "Nenhuma tarefa corresponde à busca.",
+    "empty": { "open": "Nenhuma tarefa em aberto.", "done": "Nenhuma tarefa feita ainda.", "all": "Nenhuma tarefa ainda." },
+    "deleteHint": "Excluir tarefa",
+    "deleteTitle": "Excluir tarefa?",
+    "deleteText": "Excluir {name} da lista de tarefas? As sessões que têm a tarefa mantêm a cópia delas.",
+    "editTitle": "Editar tarefa",
+    "form": { "text": "Tarefa" }
   },
 
   "timers": {
@@ -123,7 +188,6 @@
     "columns": { "name": "Nome", "types": "Tipos", "mode": "Modo", "duration": "Duração", "sessions": "Sessões", "total": "Total" },
     "countdown": "Contagem regressiva",
     "stopwatch": "Cronômetro",
-    "minutes": "{minutes} min",
     "empty": "Nenhum timer ainda. Crie um para começar.",
     "deleteTitle": "Excluir timer?",
     "deleteText": "Excluir {name}? As sessões anteriores continuam registradas.",
@@ -137,8 +201,7 @@
       "types": "Tipos",
       "mode": "Modo",
       "countdown": "Contagem regressiva (duração fixa)",
-      "stopwatch": "Cronômetro (sem duração fixa)",
-      "minutes": "Duração (minutos)"
+      "stopwatch": "Cronômetro (sem duração fixa)"
     }
   },
 
@@ -231,7 +294,7 @@
       "change": "Trocar pasta…",
       "useDefault": "Usar pasta padrão",
       "open": "Abrir pasta",
-      "note": "Seus dados ficam em types.json, timers.json, sessions.json e state.json. Você pode escolher uma pasta sincronizada (Dropbox, Nextcloud…), mas use o Fizexte em um computador por vez.",
+      "note": "Seus dados ficam em types.json, timers.json, sessions.json, tasks.json e state.json. Você pode escolher uma pasta sincronizada (Dropbox, Nextcloud…), mas use o Fizexte em um computador por vez.",
       "sessionRunningTitle": "Sessão em andamento",
       "sessionRunningText": "Conclua ou pare a sessão em andamento antes de trocar a pasta de dados.",
       "alreadyCurrent": "Essa já é a pasta de dados.",
@@ -250,7 +313,7 @@
       "json": "Todos os dados. Dá para importar de volta depois.",
       "csv": "Uma linha por sessão, com as tarefas.",
       "xlsxTitle": "Excel .xlsx",
-      "xlsx": "Planilhas: Sessões, Tarefas, Por dia, Tipos, Timers.",
+      "xlsx": "Planilhas: Sessões, Tarefas, Por dia, Tipos, Timers, Lista de tarefas.",
       "done": "Exportado para {file}",
       "show": "Mostrar"
     },
@@ -266,7 +329,7 @@
       "empty": "Nenhum backup ainda.",
       "created": "Backup criado.",
       "restoreTitle": "Restaurar backup?",
-      "restoreText": "Seus tipos, timers e sessões serão substituídos pelos de {name}. Antes, é feito um backup dos seus dados atuais.",
+      "restoreText": "Seus tipos, timers, sessões e lista de tarefas serão substituídos pelos de {name}. Antes, é feito um backup dos seus dados atuais.",
       "restored": "Backup restaurado.",
       "deleteTitle": "Excluir backup?",
       "deleteText": "Excluir {name} para sempre?"
@@ -281,7 +344,7 @@
       "contains": "Contém {what}.",
       "containsSaved": "Contém {what}, salvo em {date}.",
       "merge": "Juntar: adicionar o que eu ainda não tenho",
-      "replace": "Substituir: meus tipos, timers e sessões passam a ser os do arquivo",
+      "replace": "Substituir: meus tipos, timers, sessões e lista de tarefas passam a ser os do arquivo",
       "backupFirst": "Antes, é feito um backup dos seus dados atuais.",
       "replaced": "Substituído por {what}.",
       "added": "Adicionado: {what}."
@@ -303,20 +366,22 @@
       "invalidJson": "JSON inválido: {message}",
       "unrecognised": "Arquivo não reconhecido.",
       "notExport": "Não é uma exportação do Fizexte: eram esperadas listas de tipos, timers e sessões.",
-      "emptyFile": "O arquivo não tem tipos, timers nem sessões.",
+      "emptyFile": "O arquivo não tem tipos, timers, sessões nem tarefas.",
       "missingIds": "Alguns itens de {name} não têm id. Este arquivo é do Fizexte?",
       "badSessions": "Algumas sessões não têm horário de início ou duração."
     },
     "export": {
-      "sheets": { "sessions": "Sessões", "tasks": "Tarefas", "daily": "Por dia", "types": "Tipos", "timers": "Timers" },
+      "sheets": { "sessions": "Sessões", "tasks": "Tarefas", "daily": "Por dia", "types": "Tipos", "timers": "Timers", "taskList": "Lista de tarefas" },
       "columns": {
         "date": "Data", "start": "Início", "end": "Fim", "timer": "Timer", "types": "Tipos", "mode": "Modo", "status": "Situação",
         "plannedMin": "Planejado (min)", "durationMin": "Duração (min)", "durationH": "Duração (h)",
         "tasksDone": "Tarefas feitas", "tasksTotal": "Total de tarefas", "tasks": "Tarefas",
         "sessionStart": "Início da sessão", "task": "Tarefa", "done": "Feita",
         "sessions": "Sessões", "completed": "Concluídas", "hours": "Horas",
-        "type": "Tipo", "parent": "Tipo principal", "color": "Cor", "hoursInclSubtypes": "Horas (inclui subtipos)", "minutes": "Minutos"
+        "type": "Tipo", "parent": "Tipo principal", "color": "Cor", "hoursInclSubtypes": "Horas (inclui subtipos)", "minutes": "Minutos",
+        "round": "Sessão na série", "rounds": "Sessões seguidas", "restMin": "Descanso (min)", "created": "Criada em"
       },
+      "round": "{round} de {rounds}",
       "status": { "completed": "concluída", "abandoned": "abandonada" },
       "mode": { "countdown": "contagem regressiva", "stopwatch": "cronômetro" },
       "yes": "sim",

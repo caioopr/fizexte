@@ -81,6 +81,9 @@ git push origin main v1.0.1
 ### Focus
 
 Choose a timer, adjust the session's types if needed, add tasks, and press **Plant & start**.
+A timer can also run as a **series**: several sessions in a row, such as 3 × 50 min, with a rest between them (5 minutes unless you change it, or none).
+Sessions and rests follow each other by themselves, and every session grows its own tree.
+
 A countdown ends by itself with a chime and a desktop notification. A stopwatch runs until you stop it.
 You can pause, finish early, or give up, which makes the tree wither. A running session survives closing the app.
 
@@ -90,11 +93,20 @@ You can pause, finish early, or give up, which makes the tree wither. A running 
 |---|---|
 | ![The summary shown when a session ends](docs/screenshots/session-complete.png) | ![The full-screen timer with the task panel open](docs/screenshots/fullscreen.png) |
 
+![The rest between two sessions of a series, with the next session announced](docs/screenshots/rest.png)
+
 In full screen, `Space` pauses or resumes, `T` shows or hides the tasks, and `Esc` exits.
+
+### Tasks
+
+The **Tasks** page keeps tasks for later. Search it, tick tasks off, or send one to the next (or running) session.
+From any session's task list, **+ From list** opens a search over the open tasks so you can add several at once. Ticking a task in the session also ticks it on the Tasks page.
+
+![The Tasks page: a field to write a task, a search box and the open tasks](docs/screenshots/tasks.png)
 
 ### Timers and types
 
-Timers are named presets, either a countdown (1–720 minutes) or a stopwatch. Each timer has one or more types.
+Timers are named presets, either a countdown (1–720 minutes, once or several times in a row with rests) or a stopwatch. Each timer has one or more types.
 Types have a color and can have subtypes, such as Study › Cybersecurity. A subtype counts toward its parent in statistics.
 
 ![The Timers page: every timer with its types, mode, duration, session count and total time](docs/screenshots/timers.png)
@@ -154,9 +166,10 @@ The choice is saved in `~/.config/Fizexte/config.json`. You can also run `FIZEXT
 | File            | Contents                                                        |
 |-----------------|-----------------------------------------------------------------|
 | `types.json`    | `[{ id, name, color, parentId }]`: `parentId` marks a subtype     |
-| `timers.json`   | `[{ id, name, typeIds[], mode: "countdown"\|"stopwatch", minutes }]` |
-| `sessions.json` | finished sessions: times, `typeIds`, `durationSec`, `status`, `tasks[]` |
-| `state.json`    | selected timer, draft tasks and types, and the running session, if any |
+| `timers.json`   | `[{ id, name, typeIds[], mode: "countdown"\|"stopwatch", minutes, rounds, restMinutes }]`: `rounds` > 1 makes a series |
+| `sessions.json` | finished sessions: times, `typeIds`, `durationSec`, `status`, `tasks[]`, and `series` (`{ id, round, rounds }`) when part of one |
+| `tasks.json`    | the task list: `[{ id, text, done, createdAt }]`; a session task added from it keeps the id in `taskId` |
+| `state.json`    | selected timer, draft tasks, types and length, and the running session or rest, if any |
 | `backups/`      | backup snapshots (`fizexte-<kind>-<date>.json`)                    |
 
 Files are written atomically (to a temp file, then renamed). If a file cannot be parsed, it is renamed to `*.corrupt-<timestamp>` rather than overwritten.
@@ -166,11 +179,11 @@ The app used to be called Grove. On its first start, Fizexte copies `~/.config/G
 
 ### Export, backup, import (Options screen)
 
-- **Export** to JSON (complete, can be imported again), CSV (one row per session) or Excel `.xlsx` (sheets: Sessions, Tasks, Daily, Types, Timers).
+- **Export** to JSON (complete, can be imported again), CSV (one row per session) or Excel `.xlsx` (sheets: Sessions, Tasks, Daily, Types, Timers, Task list).
   The `.xlsx` file is built in `src/main/exporters/` with no extra packages.
 - **Backups**: click *Back up now*, or let Fizexte back up automatically once a day when it starts (it keeps the last 14). Any backup can be restored.
   Fizexte also makes a backup before every import or restore.
-- **Import** a Fizexte JSON export or backup. *Merge* adds anything with an id you don't already have. *Replace* swaps in the file's types, timers and sessions.
+- **Import** a Fizexte JSON export or backup. *Merge* adds anything with an id you don't already have. *Replace* swaps in the file's types, timers, sessions and task list (a file from before the task list existed leaves yours alone).
 
 ## Code structure
 
@@ -192,10 +205,10 @@ src/
   renderer/                 the page (ES modules, no build step)
     index.html, css/        base · layout · components · pages
     js/main.js              entry point
-    js/models/              MODEL: data and business rules (Database, Type, Timer, Session, Focus, Task, Stats)
+    js/models/              MODEL: data and business rules (Database, Type, Timer, Session, Focus, Task, TaskList, Stats)
     js/views/               VIEW: functions that turn view models into HTML; Modal, toast and nav widgets
-    js/controllers/         CONTROLLER: one per page, plus Tasks; AppController routes events and renders
-    js/lib/, js/services/   helpers (i18n, dates, locale-aware formatting, DOM escaping) and the IPC/alert wrappers
+    js/controllers/         CONTROLLER: one per page, plus TaskController for session task lists; AppController routes events and renders
+    js/lib/, js/services/   helpers (i18n, dates, search, session plans, locale-aware formatting, DOM escaping) and the IPC/alert wrappers
 scripts/
   demo.js, demo/            mock-data generator and launcher for npm run demo
   package.js                builds the ready-to-run archive for npm run package (Linux: also install.sh)
@@ -211,5 +224,5 @@ How it fits together:
   They save through `Database`, which writes the JSON files through IPC and fires a `change` event.
 - **Views** don't use the DOM or the models. Each one takes a plain view model and returns an HTML string.
 - **Controllers** build view models from the models, open dialogs, and handle user input.
-  Elements name their handler with `data-action`, `data-change` or `data-form` set to `"<controller>.<handler>"`.
+  Elements name their handler with `data-action`, `data-change`, `data-input` or `data-form` set to `"<controller>.<handler>"`.
   `AppController` sends each event to that handler and re-renders the page whenever the database changes.

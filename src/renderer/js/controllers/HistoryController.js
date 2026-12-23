@@ -116,6 +116,7 @@ export class HistoryController {
       timeRange: `${formatTime(new Date(s.startedAt))}–${formatTime(new Date(s.endedAt))}`,
       statusLabel: t(s.status === STATUS.completed ? 'history.completed' : 'history.gaveUp'),
       modeLabel: isCountdown(s) ? t('history.planned', { duration: formatDuration(s.plannedSec) }) : t('history.stopwatch'),
+      roundLabel: s.series ? t('focus.round', s.series) : '',
       seconds: s.durationSec,
       tasks: s.tasks,
       tasksDone: s.tasks.filter((task) => task.done).length,

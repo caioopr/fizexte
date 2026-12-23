@@ -1,9 +1,9 @@
 'use strict';
 const {
-  prepare, localDate, localTime, round, taskSummary, column, statusLabel, modeLabel,
+  prepare, localDate, localTime, round, taskSummary, column, statusLabel, modeLabel, roundLabel,
 } = require('./prepare');
 
-const COLUMNS = ['date', 'start', 'end', 'timer', 'types', 'mode', 'status', 'plannedMin', 'durationMin', 'durationH', 'tasksDone', 'tasksTotal', 'tasks'];
+const COLUMNS = ['date', 'start', 'end', 'timer', 'types', 'mode', 'status', 'plannedMin', 'durationMin', 'durationH', 'tasksDone', 'tasksTotal', 'tasks', 'round'];
 
 function cell(value) {
   const text = value == null ? '' : String(value);
@@ -16,7 +16,7 @@ function sessionRow(s) {
   return [
     localDate(start), localTime(start), localTime(end), s.timerName, s.labels.join('; '), modeLabel(s.mode), statusLabel(s.status),
     s.plannedSec ? round(s.plannedSec / 60, 1) : '', round(s.durationSec / 60, 1), round(s.durationSec / 3600, 2),
-    s.tasks.filter((t) => t.done).length, s.tasks.length, taskSummary(s.tasks),
+    s.tasks.filter((t) => t.done).length, s.tasks.length, taskSummary(s.tasks), roundLabel(s),
   ];
 }
 

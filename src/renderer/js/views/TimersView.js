@@ -10,7 +10,7 @@ const row = (timer) => `<tr>
     <td><b>${esc(timer.name)}</b></td>
     <td><div class="chips">${chips(timer.chips)}</div></td>
     <td data-label="${t('timers.columns.mode')}">${timer.modeLabel}</td>
-    <td class="nowrap" data-label="${t('timers.columns.duration')}">${timer.durationLabel}</td>
+    <td class="nowrap" data-label="${t('timers.columns.duration')}">${timer.durationLabel}${timer.restLabel ? ` <small class="rest-note muted">${timer.restLabel}</small>` : ''}</td>
     <td data-label="${t('timers.columns.sessions')}">${timer.sessionCount}</td>
     <td class="nowrap" data-label="${t('timers.columns.total')}">${formatDuration(timer.seconds)}</td>
     <td class="actions">

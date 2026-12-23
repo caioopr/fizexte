@@ -2,6 +2,7 @@ import { esc, list } from '../lib/dom.js';
 import { formatClock, formatDuration } from '../lib/format.js';
 import { t } from '../lib/i18n.js';
 import { chips } from './components/chips.js';
+import { roundDots } from './components/plan.js';
 import { taskPanel } from './components/taskPanel.js';
 import { tree, treeSvg } from './components/tree.js';
 
@@ -9,13 +10,23 @@ import { tree, treeSvg } from './components/tree.js';
 const progressBar = ({ growth, color }, extraClass = '') =>
   `<div class="progress ${extraClass}"><div id="progress-fill" style="width:${growth * 100}%;--c:${color}"></div></div>`;
 
-const caption = (s) => `${s.isCountdown ? t('focus.remainingOf', { duration: formatDuration(s.plannedSec) }) : t('focus.elapsedStopwatch')}${
-  s.paused ? ` · <b class="blink">${t('focus.paused')}</b>` : ''}`;
+/** "■■□ Session 2 of 3", or which session comes after the rest. */
+const roundLine = (s) => (s.series ? `<div class="round-line">${roundDots(s.series)}
+    <span>${t(s.resting ? 'focus.nextRound' : 'focus.round', s.series)}</span></div>` : '');
 
-const controls = (s) => `<button data-action="focus.pause">${t(s.paused ? 'focus.resume' : 'focus.pause')}</button>
+const caption = (s) => (s.restOver ? t('focus.restOver') : `${s.isCountdown ? t('focus.remainingOf', { duration: formatDuration(s.plannedSec) }) : t('focus.elapsedStopwatch')}${
+  s.paused ? ` · <b class="blink">${t('focus.paused')}</b>` : ''}`);
+
+const restControls = (s) => `${s.restOver ? '' : `<button data-action="focus.pause">${t(s.paused ? 'focus.resume' : 'focus.pause')}</button>`}
+  <button class="primary" data-action="focus.skipRest">${t(s.restOver ? 'focus.startNext' : 'focus.skipRest')}</button>
+  <button class="danger" data-action="focus.endSeries">${t('focus.endSeries')}</button>`;
+
+const sessionControls = (s) => `<button data-action="focus.pause">${t(s.paused ? 'focus.resume' : 'focus.pause')}</button>
   ${s.isCountdown
     ? `<button data-action="focus.finishEarly">${t('focus.finishEarly')}</button><button class="danger" data-action="focus.giveUp">${t('focus.giveUp')}</button>`
     : `<button class="primary" data-action="focus.stop">${t('focus.stopAndSave')}</button><button class="danger" data-action="focus.discard">${t('focus.discard')}</button>`}`;
+
+const controls = (s) => (s.resting ? restControls(s) : sessionControls(s));
 
 const editTypesButton = (scope) => `<button class="mini-btn" data-action="focus.editTypes" data-scope="${scope}">${t('focus.editTypes')}</button>`;
 
@@ -37,7 +48,8 @@ export const focusIdleView = (vm) => `<div class="focus-grid">
       <div class="chips center">${chips(vm.chips)}${editTypesButton('draft')}</div>
       ${tree({ growth: 0.06, color: vm.color, size: 'big' })}
       <div class="clock">${formatClock(vm.timer.seconds)}</div>
-      <div class="muted">${vm.timer.description}</div>
+      <div class="muted">${vm.timer.description}${vm.timer.isCountdown
+    ? ` <button class="mini-btn" data-action="focus.editPlan" title="${t('focus.draftPlanTitle')}">${t('focus.editTypes')}</button>` : ''}</div>
       <div class="row center"><button class="primary big-btn" data-action="focus.start">${t('focus.plantAndStart')}</button></div>
       <div class="muted tiny">${t('focus.todaySoFar', { duration: formatDuration(vm.todaySeconds) })}</div>
     </section>
@@ -53,7 +65,8 @@ export const focusActiveView = (s) => `<div class="focus-grid">
       <button class="fs-btn mini-btn" data-action="focus.enterFullscreen" title="${t('focus.fullscreenHint')}">${t('focus.fullscreen')}</button>
       <h2>${esc(s.name)}</h2>
       <div class="chips center">${chips(s.chips)}${editTypesButton('active')}</div>
-      ${tree({ growth: s.growth, color: s.color, size: 'big', id: 'tree' })}
+      ${roundLine(s)}
+      ${tree({ growth: s.treeGrowth, color: s.color, size: 'big', id: 'tree' })}
       <div id="clock" class="clock">${s.clock}</div>
       ${progressBar(s)}
       <div class="muted">${caption(s)}</div>
@@ -71,7 +84,8 @@ export function fullscreenView(s) {
     <div class="fs-main">
       <div class="fs-title">${esc(s.name)}</div>
       <div class="chips center">${chips(s.chips)}</div>
-      ${tree({ growth: s.growth, color: s.color, size: 'huge', id: 'tree' })}
+      ${roundLine(s)}
+      ${tree({ growth: s.treeGrowth, color: s.color, size: 'huge', id: 'tree' })}
       <div id="clock" class="clock huge">${s.clock}</div>
       ${progressBar(s, 'wide')}
       <div class="muted">${caption(s)}</div>
@@ -87,25 +101,28 @@ export function fullscreenView(s) {
 }
 
 /** Per-tick update of the clock, progress bar and tree, without re-rendering the page. */
-export function updateLiveSession(root, { clock, growth, color }) {
+export function updateLiveSession(root, { clock, growth, treeGrowth, color }) {
   const clockEl = root.querySelector('#clock');
   if (clockEl) clockEl.textContent = clock;
   const fill = root.querySelector('#progress-fill');
   if (fill) fill.style.width = `${growth * 100}%`;
   const treeEl = root.querySelector('#tree');
-  const step = String(Math.floor(growth * 100));
+  const step = String(Math.floor(treeGrowth * 100));
   if (treeEl && treeEl.dataset.step !== step) {
     treeEl.dataset.step = step;
-    treeEl.innerHTML = treeSvg(growth, color);
+    treeEl.innerHTML = treeSvg(treeGrowth, color);
   }
 }
 
-/** Shown when a session ends. */
+/** Shown when a session or a series ends; `trees` has one entry per recorded session. */
 export const sessionSummary = (r) => `<div class="summary">
-    ${tree({ growth: 1, color: r.color, withered: !r.completed, size: 'small' })}
+    ${r.trees.length > 1
+    ? `<div class="summary-trees">${list(r.trees, ({ withered }) => tree({ growth: 1, color: r.color, withered, size: 'mini' }))}</div>`
+    : tree({ growth: 1, color: r.color, withered: !r.completed, size: 'small' })}
     <p><b>${esc(r.timerName)}</b></p>
     <div class="chips center">${chips(r.chips)}</div>
     <p class="big-num">${formatDuration(r.seconds)}</p>
+    ${r.rounds ? `<p>${t('focus.summaryRounds', { completed: r.roundsCompleted, rounds: r.rounds })}</p>` : ''}
     <p class="muted">${r.tasksTotal ? t('focus.summaryTasks', { done: r.tasksDone, total: r.tasksTotal }) : t('focus.summaryNoTasks')}</p>
     ${r.completed ? '' : `<p class="muted">${t('focus.summaryWitheredNote')}</p>`}
   </div>`;

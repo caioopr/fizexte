@@ -1,11 +1,21 @@
 import { ValidationError } from '../lib/errors.js';
 import { t } from '../lib/i18n.js';
+import { DEFAULT_REST_MINUTES, PLAN_LIMITS } from '../lib/plan.js';
 import { uid } from '../lib/util.js';
 
 export const MODES = { countdown: 'countdown', stopwatch: 'stopwatch' };
-const MAX_MINUTES = 720;
 
-/** Timer presets: a name, one or more types, and a countdown length or stopwatch mode. */
+const within = (value, min, max) => value >= min && value <= max; // false for NaN
+
+/** The plan as given (see lib/plan.js; one round is a plain session), or a ValidationError when a number is out of range. */
+export function validatePlan({ minutes, rounds, restMinutes }) {
+  if (!within(minutes, 1, PLAN_LIMITS.minutes)) throw new ValidationError(t('errors.duration', { max: PLAN_LIMITS.minutes }));
+  if (!within(rounds, 1, PLAN_LIMITS.rounds)) throw new ValidationError(t('errors.rounds', { max: PLAN_LIMITS.rounds }));
+  if (!within(restMinutes, 0, PLAN_LIMITS.restMinutes)) throw new ValidationError(t('errors.rest', { max: PLAN_LIMITS.restMinutes }));
+  return { minutes, rounds, restMinutes };
+}
+
+/** Timer presets: a name, one or more types, and a countdown plan (see validatePlan) or stopwatch mode. */
 export class TimerModel {
   constructor(db) {
     this.db = db;
@@ -14,21 +24,23 @@ export class TimerModel {
   get all() { return this.db.timers; }
   byId(id) { return this.all.find((t) => t.id === id); }
 
-  async save(id, { name, typeIds, mode, minutes }) {
+  async save(id, { name, typeIds, mode, plan }) {
     const cleanName = name.trim();
-    const isCountdown = mode === MODES.countdown;
     if (!cleanName) throw new ValidationError(t('errors.nameRequired'));
     if (!typeIds.length) throw new ValidationError(t('errors.pickType'));
-    if (isCountdown && !(minutes >= 1 && minutes <= MAX_MINUTES)) {
-      throw new ValidationError(t('errors.duration', { max: MAX_MINUTES }));
-    }
 
-    const data = { name: cleanName, typeIds, mode, minutes: isCountdown ? minutes : 0 };
+    const data = {
+      name: cleanName,
+      typeIds,
+      mode,
+      ...(mode === MODES.countdown ? validatePlan(plan) : { minutes: 0, rounds: 1, restMinutes: DEFAULT_REST_MINUTES }),
+    };
     const { state } = this.db;
     const existing = id && this.byId(id);
     if (existing) {
       Object.assign(existing, data);
       if (state.draftTypesFor === id) state.draftTypesFor = null; // next session picks up the new types
+      if (state.draftPlan?.timerId === id) state.draftPlan = null;
     } else {
       const timer = { id: uid(), ...data };
       this.all.push(timer);

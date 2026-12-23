@@ -19,6 +19,9 @@ export class SessionModel {
   withType(typeId) { return this.all.filter((s) => this.types.matches(s.typeIds, typeId)); }
   onDay(date) { return this.all.filter((s) => dayKey(new Date(s.startedAt)) === dayKey(date)); }
 
+  /** The recorded sessions of one series, in order. */
+  inSeries(seriesId) { return this.all.filter((s) => s.series?.id === seriesId); }
+
   /** Newest first, optionally only those tagged with a type (or its subtypes). */
   newestFirst(typeId) {
     return (typeId ? this.withType(typeId) : [...this.all]).sort((a, b) => b.startedAt.localeCompare(a.startedAt));

@@ -23,13 +23,15 @@
     "count": {
       "sessions": { "one": "{count} session", "other": "{count} sessions" },
       "types": { "one": "{count} type", "other": "{count} types" },
-      "timers": { "one": "{count} timer", "other": "{count} timers" }
+      "timers": { "one": "{count} timer", "other": "{count} timers" },
+      "tasks": { "one": "{count} task", "other": "{count} tasks" }
     },
-    "andList": "{a}, {b} and {c}"
+    "andList": "{list} and {last}"
   },
 
   "nav": {
     "focus": "Focus",
+    "taskList": "Tasks",
     "timers": "Timers",
     "types": "Types",
     "history": "History",
@@ -49,10 +51,27 @@
     "pickType": "Pick at least one type.",
     "pickTypeForSession": "Pick at least one type for this session.",
     "duration": "Duration must be between 1 and {max} minutes.",
+    "rounds": "Sessions in a row must be between 1 and {max}.",
+    "rest": "Rest must be between 0 and {max} minutes.",
+    "taskRequired": "Please write the task.",
+    "taskDuplicate": "That task is already in the list.",
+    "pickTask": "Pick at least one task.",
     "timerRunning": "This timer is running. Stop it first.",
     "typeDuplicate": "A type with that name already exists there.",
     "typeHasSubtypes": "{name} has subtypes: {list}. Delete or move them first.",
     "typeInUse": "{name} is used by: {list}. Remove it from those timers first."
+  },
+
+  "plan": {
+    "single": "{minutes} min",
+    "series": "{rounds} × {minutes} min",
+    "rest": "{minutes} min rest",
+    "noRest": "no rest",
+    "form": {
+      "minutes": "Duration of each session (minutes)",
+      "rounds": "Sessions in a row",
+      "rest": "Rest between sessions (minutes, 0 for none)"
+    }
   },
 
   "focus": {
@@ -65,10 +84,17 @@
     "tasksForSession": "Tasks for this session",
     "countdownDescription": "{minutes} minute countdown",
     "stopwatchDescription": "Stopwatch: runs until you stop it",
-    "minutesShort": "{minutes} min",
+    "seriesDescription": "{plan}, {rest} · {total} in total",
     "stopwatch": "stopwatch",
     "noType": "No type",
     "editTypes": "Edit",
+    "round": "Session {round} of {rounds}",
+    "nextRound": "Next: session {round} of {rounds}",
+    "restTitle": "Rest",
+    "restOver": "Rest is over",
+    "skipRest": "Skip rest",
+    "startNext": "▶ Start next session",
+    "endSeries": "End series",
     "remainingOf": "remaining of {duration}",
     "elapsedStopwatch": "elapsed (stopwatch)",
     "paused": "PAUSED",
@@ -89,22 +115,37 @@
     "confirmFinishTitle": "Finish early?",
     "confirmFinishText": "This session will be saved as completed with the time spent so far.",
     "confirmFinishButton": "Finish",
+    "finishContinue": "Go on with the series",
+    "finishEndSeries": "End the series here",
     "confirmGiveUpTitle": "Give up?",
     "confirmGiveUpText": "Your tree will wither. The time spent so far is still recorded as an abandoned session.",
+    "confirmGiveUpSeriesText": "Your tree will wither and the series ends here. The time spent so far is still recorded as an abandoned session.",
     "confirmGiveUpButton": "Give up",
     "confirmDiscardTitle": "Discard session?",
     "confirmDiscardText": "This stopwatch session will not be saved.",
     "confirmDiscardButton": "Discard",
+    "confirmEndSeriesTitle": "End the series?",
+    "confirmEndSeriesText": "The sessions you finished are saved. The remaining ones won't start.",
+    "draftPlanTitle": "Length of this session",
+    "draftPlanNote": "Only changes the next session. The timer keeps its own settings.",
     "draftTypesTitle": "Types for this session",
     "draftTypesNote": "Only changes the next session. The timer keeps its own types.",
     "sessionTypesTitle": "Session types",
     "summaryComplete": "Session complete",
+    "summarySeriesComplete": "Series complete",
+    "summarySeriesEnded": "Series ended",
+    "summaryRounds": "{completed} of {rounds} sessions completed",
     "summaryWithered": "Tree withered",
     "summaryTasks": "{done} of {total} tasks done",
     "summaryNoTasks": "No tasks in this session",
     "summaryWitheredNote": "The time still counts, but this tree did not survive.",
     "notifyTitle": "{timer} finished",
-    "notifyBody": "{duration} · {types}. A new tree was planted."
+    "notifyBody": "{duration} · {types}. A new tree was planted.",
+    "notifySeriesBody": "{duration} in the series · {types}.",
+    "notifyRoundTitle": "{timer}: session {round} of {rounds} finished",
+    "notifyRest": "Time to rest for {duration}.",
+    "notifyRoundStarts": "Session {round} of {rounds} starts now.",
+    "notifyRoundWaits": "Session {round} of {rounds} starts when you are ready."
   },
 
   "tasks": {
@@ -113,8 +154,32 @@
     "placeholder": "Add a task…",
     "empty": "No tasks yet.",
     "remove": "Remove task",
+    "pick": "+ From list",
+    "pickTitle": "Add from task list",
+    "pickSearch": "Search tasks",
+    "pickEmpty": "There are no open tasks to add. Write some on the Tasks page first.",
+    "addedToCurrent": { "one": "{count} task added to the current session.", "other": "{count} tasks added to the current session." },
     "carry": { "one": "Carry {count} task to next session", "other": "Carry {count} tasks to next session" },
     "carried": { "one": "{count} task added to the next session.", "other": "{count} tasks added to the next session." }
+  },
+
+  "taskList": {
+    "title": "Tasks",
+    "open": "{count} open",
+    "placeholder": "Write a task for later…",
+    "note": "Keep tasks here until you need them, then add them to a session. Ticking a task in the session also ticks it here.",
+    "search": "Search tasks…",
+    "filters": { "open": "Open", "done": "Done", "all": "All" },
+    "addToNext": "+ Next session",
+    "addToCurrent": "+ Current session",
+    "added": "In session",
+    "noMatch": "No tasks match your search.",
+    "empty": { "open": "No open tasks.", "done": "No finished tasks yet.", "all": "No tasks yet." },
+    "deleteHint": "Delete task",
+    "deleteTitle": "Delete task?",
+    "deleteText": "Delete {name} from the task list? Sessions that have it keep their copy.",
+    "editTitle": "Edit task",
+    "form": { "text": "Task" }
   },
 
   "timers": {
@@ -123,7 +188,6 @@
     "columns": { "name": "Name", "types": "Types", "mode": "Mode", "duration": "Duration", "sessions": "Sessions", "total": "Total" },
     "countdown": "Countdown",
     "stopwatch": "Stopwatch",
-    "minutes": "{minutes} min",
     "empty": "No timers yet. Create one to get started.",
     "deleteTitle": "Delete timer?",
     "deleteText": "Delete {name}? Past sessions keep their records.",
@@ -137,8 +201,7 @@
       "types": "Types",
       "mode": "Mode",
       "countdown": "Countdown (fixed length)",
-      "stopwatch": "Stopwatch (open-ended)",
-      "minutes": "Duration (minutes)"
+      "stopwatch": "Stopwatch (open-ended)"
     }
   },
 
@@ -231,7 +294,7 @@
       "change": "Change folder…",
       "useDefault": "Use default folder",
       "open": "Open folder",
-      "note": "Your data is stored as types.json, timers.json, sessions.json and state.json. You can pick a synced folder (Dropbox, Nextcloud…), but only run Fizexte on one computer at a time.",
+      "note": "Your data is stored as types.json, timers.json, sessions.json, tasks.json and state.json. You can pick a synced folder (Dropbox, Nextcloud…), but only run Fizexte on one computer at a time.",
       "sessionRunningTitle": "Session running",
       "sessionRunningText": "Finish or stop the running session before changing the data folder.",
       "alreadyCurrent": "That is already the data folder.",
@@ -250,7 +313,7 @@
       "json": "All data. You can import it back later.",
       "csv": "One row per session, with its tasks.",
       "xlsxTitle": "Excel .xlsx",
-      "xlsx": "Sheets: Sessions, Tasks, Daily, Types, Timers.",
+      "xlsx": "Sheets: Sessions, Tasks, Daily, Types, Timers, Task list.",
       "done": "Exported to {file}",
       "show": "Show"
     },
@@ -266,7 +329,7 @@
       "empty": "No backups yet.",
       "created": "Backup created.",
       "restoreTitle": "Restore backup?",
-      "restoreText": "Your types, timers and sessions will be replaced with the ones in {name}. Your current data is backed up first.",
+      "restoreText": "Your types, timers, sessions and task list will be replaced with the ones in {name}. Your current data is backed up first.",
       "restored": "Backup restored.",
       "deleteTitle": "Delete backup?",
       "deleteText": "Permanently delete {name}?"
@@ -281,7 +344,7 @@
       "contains": "Contains {what}.",
       "containsSaved": "Contains {what}, saved {date}.",
       "merge": "Merge: add anything I don't already have",
-      "replace": "Replace: my types, timers and sessions become the file's",
+      "replace": "Replace: my types, timers, sessions and task list become the file's",
       "backupFirst": "A backup of your current data is made first.",
       "replaced": "Replaced with {what}.",
       "added": "Added {what}."
@@ -303,20 +366,22 @@
       "invalidJson": "Not valid JSON: {message}",
       "unrecognised": "Unrecognised file.",
       "notExport": "Not a Fizexte export: expected lists of types, timers and sessions.",
-      "emptyFile": "The file contains no types, timers or sessions.",
+      "emptyFile": "The file contains no types, timers, sessions or tasks.",
       "missingIds": "Some {name} entries have no id. Is this a Fizexte file?",
       "badSessions": "Some sessions are missing a start time or duration."
     },
     "export": {
-      "sheets": { "sessions": "Sessions", "tasks": "Tasks", "daily": "Daily", "types": "Types", "timers": "Timers" },
+      "sheets": { "sessions": "Sessions", "tasks": "Tasks", "daily": "Daily", "types": "Types", "timers": "Timers", "taskList": "Task list" },
       "columns": {
         "date": "Date", "start": "Start", "end": "End", "timer": "Timer", "types": "Types", "mode": "Mode", "status": "Status",
         "plannedMin": "Planned (min)", "durationMin": "Duration (min)", "durationH": "Duration (h)",
         "tasksDone": "Tasks done", "tasksTotal": "Tasks total", "tasks": "Tasks",
         "sessionStart": "Session start", "task": "Task", "done": "Done",
         "sessions": "Sessions", "completed": "Completed", "hours": "Hours",
-        "type": "Type", "parent": "Parent", "color": "Color", "hoursInclSubtypes": "Hours (incl. subtypes)", "minutes": "Minutes"
+        "type": "Type", "parent": "Parent", "color": "Color", "hoursInclSubtypes": "Hours (incl. subtypes)", "minutes": "Minutes",
+        "round": "Session in series", "rounds": "Sessions in a row", "restMin": "Rest (min)", "created": "Created"
       },
+      "round": "{round} of {rounds}",
       "status": { "completed": "completed", "abandoned": "abandoned" },
       "mode": { "countdown": "countdown", "stopwatch": "stopwatch" },
       "yes": "yes",

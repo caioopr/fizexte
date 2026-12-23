@@ -1,15 +1,32 @@
 /* Reusable pieces: task lists, tables, pager, type pickers, chips. */
 
 /* tasks */
-.tasks-head { display: flex; justify-content: space-between; align-items: baseline; }
+.tasks-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-bottom: 12px; }
+.tasks-head h3 { flex: 1; margin: 0; }
 .task-add { display: flex; gap: 8px; margin-bottom: 10px; }
-.task-add input { flex: 1; }
+.task-add input { flex: 1; min-width: 0; }
 .task-list { list-style: none; margin: 0; padding: 0 4px 0 0; max-height: 300px; }
 .task-list li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed var(--soft); padding: 3px 0; }
 .task-list li:last-child { border-bottom: 0; }
 .task-list label { display: flex; gap: 10px; align-items: center; cursor: pointer; flex: 1; padding: 5px 0; }
 .task-list li.done span { text-decoration: line-through; color: var(--muted); }
+.task-list label span { min-width: 0; overflow-wrap: anywhere; }
+.task-list.full { max-height: none; padding: 0; }
+.task-list.full li { flex-wrap: wrap; gap: 0 12px; }
+.task-list.full label { flex: 1 1 260px; }
+.task-list.full li > .row { margin-left: auto; }
 .task-list li.empty { color: var(--muted); padding: 8px 0; }
+
+/* task-list search dialog */
+.pick-list { border: 2px solid var(--ink); background: #fff; padding: 4px 10px; height: 240px; margin-bottom: 4px; }
+.pick-list label { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--soft); cursor: pointer; }
+.pick-list label span { min-width: 0; overflow-wrap: anywhere; }
+
+/* sessions of a series: done, current, to come */
+.rounds { display: inline-flex; gap: 4px; }
+.rounds i { width: 12px; height: 12px; border: 2px solid var(--ink); background: #fff; }
+.rounds i.done { background: var(--ink); }
+.rounds i.current { background: var(--yellow); }
 
 /* tables */
 .table { width: 100%; border-collapse: collapse; }
@@ -22,6 +39,9 @@
 .table-scroll .table th { position: sticky; top: 0; background: var(--card); z-index: 1; }
 .table-scroll .table { min-width: 560px; }
 
+/* a second line under a cell's value (stays on the same line in stacked rows) */
+.rest-note { display: block; }
+
 /* .table.stack: on narrow windows each row becomes a block; cells with data-label show it as a prefix */
 @media (max-width: 760px) {
   .table.stack { min-width: 0 !important; }
@@ -33,6 +53,7 @@
   .table.stack td:nth-child(2) { flex: 1 1 100%; }
   .table.stack td[data-label] { font-size: 12px; }
   .table.stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+  .rest-note { display: inline; }
   .table.stack td.actions { margin-left: auto; }
 }
 

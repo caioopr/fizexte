@@ -42,13 +42,15 @@ function prepare(snapshot) {
     .filter((t) => !t.parentId || !types.has(t.parentId))
     .flatMap((t) => [t, ...[...types.values()].filter((c) => c.parentId === t.id)]);
 
-  return { types, orderedTypes, label, sessions, timers, hasType };
+  return { types, orderedTypes, label, sessions, timers, taskList: snapshot.tasks || [], hasType };
 }
 
 /** Column headers, status and mode labels in the current language. */
 const column = (key) => t(`main.export.columns.${key}`);
 const statusLabel = (status) => t(`main.export.status.${status}`);
 const modeLabel = (mode) => t(`main.export.mode.${mode}`);
+/** "2 of 3" for a session that was part of a series, else ''. */
+const roundLabel = ({ series }) => (series ? t('main.export.round', { round: series.round, rounds: series.rounds }) : '');
 const yesNo = (value) => t(value ? 'main.export.yes' : 'main.export.no');
 
-module.exports = { prepare, localDate, localTime, round, hoursOf, taskSummary, column, statusLabel, modeLabel, yesNo };
+module.exports = { prepare, localDate, localTime, round, hoursOf, taskSummary, column, statusLabel, modeLabel, roundLabel, yesNo };

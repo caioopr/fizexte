@@ -2,7 +2,7 @@
 // Builds an .xlsx workbook (Office Open XML) by hand: a zip of XML parts.
 const { zip } = require('./zip');
 const {
-  prepare, localDate, round, hoursOf, taskSummary, column, statusLabel, modeLabel, yesNo,
+  prepare, localDate, round, hoursOf, taskSummary, column, statusLabel, modeLabel, roundLabel, yesNo,
 } = require('./prepare');
 const { t } = require('../i18n');
 
@@ -85,12 +85,12 @@ function worksheetXml(rows) {
 
 /* ───────── sheet contents ───────── */
 function buildSheets(snapshot) {
-  const { orderedTypes, label, sessions, timers, hasType } = prepare(snapshot);
+  const { orderedTypes, label, sessions, timers, taskList, hasType } = prepare(snapshot);
 
-  const sessionRows = [header('start', 'end', 'timer', 'types', 'mode', 'status', 'plannedMin', 'durationMin', 'durationH', 'tasksDone', 'tasksTotal', 'tasks'),
+  const sessionRows = [header('start', 'end', 'timer', 'types', 'mode', 'status', 'plannedMin', 'durationMin', 'durationH', 'tasksDone', 'tasksTotal', 'tasks', 'round'),
     ...sessions.map((s) => [dateTime(s.startedAt), dateTime(s.endedAt), s.timerName, s.labels.join('; '), modeLabel(s.mode), statusLabel(s.status),
       s.plannedSec ? round(s.plannedSec / 60, 1) : '', round(s.durationSec / 60, 1), decimal(round(s.durationSec / 3600, 2)),
-      s.tasks.filter((t) => t.done).length, s.tasks.length, taskSummary(s.tasks)])];
+      s.tasks.filter((t) => t.done).length, s.tasks.length, taskSummary(s.tasks), roundLabel(s)])];
 
   const taskRows = [header('sessionStart', 'timer', 'types', 'task', 'done'),
     ...sessions.flatMap((s) => s.tasks.map((task) => [dateTime(s.startedAt), s.timerName, s.labels.join('; '), task.text, yesNo(task.done)]))];
@@ -112,15 +112,20 @@ function buildSheets(snapshot) {
       return [label(t.id), parent?.name || '', t.color, list.length, decimal(hoursOf(list))];
     })];
 
-  const timerRows = [header('timer', 'types', 'mode', 'minutes', 'sessions', 'hours'),
+  const timerRows = [header('timer', 'types', 'mode', 'minutes', 'sessions', 'hours', 'rounds', 'restMin'),
     ...timers.map((timer) => {
       const list = sessions.filter((s) => s.timerId === timer.id);
+      const rounds = timer.mode === 'countdown' ? timer.rounds || 1 : '';
       return [timer.name, timer.typeIds.map((id) => label(id)).join('; '), modeLabel(timer.mode),
-        timer.mode === 'countdown' ? timer.minutes : '', list.length, decimal(hoursOf(list))];
+        timer.mode === 'countdown' ? timer.minutes : '', list.length, decimal(hoursOf(list)),
+        rounds, rounds > 1 ? timer.restMinutes : ''];
     })];
 
+  const taskListRows = [header('task', 'done', 'created'),
+    ...taskList.map((task) => [task.text, yesNo(task.done), task.createdAt ? dateTime(task.createdAt) : ''])];
+
   const sheet = (key) => t(`main.export.sheets.${key}`);
-  return [[sheet('sessions'), sessionRows], [sheet('tasks'), taskRows], [sheet('daily'), dailyRows], [sheet('types'), typeRows], [sheet('timers'), timerRows]];
+  return [[sheet('sessions'), sessionRows], [sheet('tasks'), taskRows], [sheet('daily'), dailyRows], [sheet('types'), typeRows], [sheet('timers'), timerRows], [sheet('taskList'), taskListRows]];
 }
 
 /* ───────── package parts ───────── */
@@ -136,7 +141,7 @@ function packageParts(sheets) {
   ];
 }
 
-/** Workbook with sheets: Sessions, Tasks, Daily, Types, Timers (named in the current language). */
+/** Workbook with sheets: Sessions, Tasks, Daily, Types, Timers, Task list (named in the current language). */
 function toXlsx(snapshot) {
   const parts = packageParts(buildSheets(snapshot));
   return zip(parts.map(([name, xml]) => ({ name, data: Buffer.from(xml, 'utf8') })));

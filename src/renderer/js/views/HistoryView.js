@@ -16,7 +16,7 @@ const sessionRow = (s) => `<div class="hist-item">
     ${tree({ growth: 1, color: s.color, withered: s.withered, size: 'mini' })}
     <div class="hist-info">
       <div class="row tight"><b>${esc(s.timerName)}</b>${chips(s.chips)}</div>
-      <div class="muted tiny">${s.timeRange} · ${s.statusLabel} · ${s.modeLabel}</div>
+      <div class="muted tiny">${s.timeRange} · ${s.statusLabel} · ${s.modeLabel}${s.roundLabel ? ` · ${s.roundLabel}` : ''}</div>
     </div>
     <div class="hist-dur">${formatDuration(s.seconds)}</div>
     <button data-action="history.toggle" data-id="${s.id}">${t('history.tasksButton', { done: s.tasksDone, total: s.tasks.length })} ${s.open ? '▲' : '▼'}</button>

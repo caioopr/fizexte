@@ -50,11 +50,14 @@ Then check behaviour in the real app (see *Verifying changes*).
     `save` writes through IPC and fires `change`, and `AppController` re-renders on that event.
     Validation errors are `ValidationError` (from `lib/errors.js`), and they are shown to the user.
   - **Views** are pure functions: view model in, HTML string out. They never touch the DOM or the models.
-  - **Controllers** build view models and expose `actions`, `changes` and `forms` maps.
-    The DOM names a handler with `data-action` / `data-change` / `data-form="<controller>.<handler>"`; `data-view="<page>"` navigates.
+  - **Controllers** build view models and expose `actions`, `changes`, `inputs` and `forms` maps.
+    The DOM names a handler with `data-action` / `data-change` / `data-input` / `data-form="<controller>.<handler>"`; `data-view="<page>"` navigates.
     Optional hooks: `onEnter()` (on navigation) and `afterRender(root)`.
-  - Pages: focus, timers, types, history, stats, options. `TaskController` serves every task list, by scope (`draft`, `active`, `session:<id>`).
-- **Data folder**: `types.json`, `timers.json`, `sessions.json` (the content, which exports/backups/imports carry) and `state.json` (per-machine UI state).
+  - Pages: focus, taskList, timers, types, history, stats, options. `TaskController` serves every task list, by scope (`draft`, `active`, `session:<id>`);
+    `TaskListController` is the Tasks page (`tasks.json`). Session tasks copied from it carry `taskId`, and ticking is synced both ways.
+  - A text field that must survive re-renders (its text, focus and cursor) needs a unique `data-keep="<key>"`.
+  - A series (`state.active.series`) alternates sessions and rests (`active.resting`). `FocusModel` moves it on; each round is its own session record.
+- **Data folder**: `types.json`, `timers.json`, `sessions.json`, `tasks.json` (the content, which exports/backups/imports carry) and `state.json` (per-machine UI state).
   - Writes are atomic (temp file + rename), and corrupt files are set aside, never overwritten.
   - Sessions store `timerName` and `typeNames` so history survives renames and deletions.
 - **Old data**: `models/migrations.js` upgrades old formats on load. Keep it working whenever the shape of stored data changes.

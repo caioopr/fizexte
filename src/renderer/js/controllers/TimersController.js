@@ -1,9 +1,11 @@
 import { esc } from '../lib/dom.js';
 import { paginate } from '../lib/paginate.js';
 import { t } from '../lib/i18n.js';
+import { bindPlanFields, readPlan } from '../lib/plan.js';
 import { MODES } from '../models/TimerModel.js';
 import { totalSeconds } from '../models/SessionModel.js';
 import { timersView } from '../views/TimersView.js';
+import { planLabel, restLabel } from '../views/components/plan.js';
 import { timerForm } from '../views/forms.js';
 
 const PAGE_SIZE = 10;
@@ -46,7 +48,8 @@ export class TimersController {
           name: timer.name,
           chips: this.types.chips(timer.typeIds),
           modeLabel: t(countdown ? 'timers.countdown' : 'timers.stopwatch'),
-          durationLabel: countdown ? t('timers.minutes', { minutes: timer.minutes }) : '—',
+          durationLabel: countdown ? planLabel(timer) : '—',
+          restLabel: countdown ? restLabel(timer) : '',
           sessionCount: sessions.length,
           seconds: totalSeconds(sessions),
         };
@@ -67,16 +70,11 @@ export class TimersController {
           name: data.get('name'),
           typeIds: this.types.sortIds(data.getAll('typeIds')),
           mode: data.get('mode'),
-          minutes: Math.round(Number(data.get('minutes'))),
+          plan: readPlan(data),
         });
         if (!timer) this.app.showPage(this, Infinity); // new timers go at the end: show that page
       },
     });
-    // the duration field only applies to countdowns
-    const mode = form.elements.namedItem('mode');
-    const minutesField = form.querySelector('.minutes-field');
-    const sync = () => { minutesField.hidden = mode.value !== MODES.countdown; };
-    mode.addEventListener('change', sync);
-    sync();
+    bindPlanFields(form, () => form.elements.namedItem('mode').value === MODES.countdown);
   }
 }

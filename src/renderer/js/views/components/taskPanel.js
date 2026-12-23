@@ -10,9 +10,10 @@ const taskItem = (task, scope) => `<li class="${task.done ? 'done' : ''}">
 /** Checklist with an add form; `scope` tells TaskController which list it edits. */
 export function taskPanel({ tasks, scope, title = t('tasks.title') }) {
   const done = tasks.filter((task) => task.done).length;
-  return `<div class="tasks-head"><h3>${title}</h3><span class="muted">${t('tasks.done', { done, total: tasks.length })}</span></div>
+  return `<div class="tasks-head"><h3>${title}</h3><span class="muted">${t('tasks.done', { done, total: tasks.length })}</span>
+      <button class="mini-btn" data-action="tasks.pick" data-scope="${scope}">${t('tasks.pick')}</button></div>
     <form class="task-add" data-form="tasks.add" data-scope="${scope}">
-      <input name="text" placeholder="${t('tasks.placeholder')}" autocomplete="off" maxlength="200">
+      <input name="text" data-keep="tasks-${scope}" placeholder="${t('tasks.placeholder')}" autocomplete="off" maxlength="200">
       <button type="submit">${t('common.add')}</button>
     </form>
     <ul class="task-list scroll-area" data-scroll="tasks-${scope}" data-scroll-stick>${list(tasks, (task) => taskItem(task, scope), `<li class="empty">${t('tasks.empty')}</li>`)}</ul>`;

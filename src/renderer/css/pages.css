@@ -15,6 +15,10 @@
   background: repeating-linear-gradient(90deg, var(--c) 0 8px, transparent 8px 10px);
 }
 
+.round-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; margin-top: 8px; }
+.summary-trees { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+.summary-trees .tree { width: 48px; height: 70px; }
+
 .timer-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; max-height: 330px; padding: 0 8px 6px 0; }
 .timer-card { text-align: left; text-transform: none; letter-spacing: 0; display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border-left: 8px solid var(--c); }
 .timer-card small { color: var(--muted); }
@@ -48,6 +52,9 @@
 .hist-tasks { padding: 10px 4px 14px 44px; border-bottom: 1px dashed var(--soft); }
 .hist-tasks > .row { margin-bottom: 12px; }
 .load-more { text-align: center; padding: 18px 0 6px; }
+
+/* tasks */
+.toolbar .search { flex: 1 1 200px; min-width: 0; }
 
 /* stats */
 .toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
@@ -102,6 +109,7 @@
 .fs-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; gap: 6px; }
 .fs-title { font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; background: var(--ink); color: var(--yellow); padding: 4px 14px; }
 .tree.huge { height: 42vh; width: calc(42vh * 19 / 28); margin: 10px auto 0; }
+.round-line ~ .tree.huge { height: 34vh; width: calc(34vh * 19 / 28); } /* room for the series line */
 .clock.huge { font-size: clamp(64px, 14vw, 190px); line-height: 1; }
 .progress.wide { max-width: min(640px, 80%); width: 100%; height: 22px; }
 .fs-tasks { width: min(420px, 34vw); margin: 24px 24px 24px 0; max-height: calc(100vh - 48px); align-self: center; display: flex; flex-direction: column; }
@@ -116,7 +124,7 @@
 @media (max-height: 760px) {
   .tree.big { width: 170px; height: 210px; }
   .clock { font-size: 46px; }
-  .tree.huge { height: 30vh; width: calc(30vh * 19 / 28); }
+  .tree.huge, .round-line ~ .tree.huge { height: 30vh; width: calc(30vh * 19 / 28); }
 }
 
 @media (max-width: 900px) {
