@@ -120,6 +120,7 @@ export class HistoryController {
       tasks: s.tasks,
       tasksDone: s.tasks.filter((task) => task.done).length,
       taskScope: TaskModel.sessionScope(s.id),
+      carryCount: this.app.models.tasks.carryable(TaskModel.sessionScope(s.id)).length,
       open: this.expanded.has(s.id),
     };
   }

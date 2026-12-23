@@ -112,7 +112,9 @@
     "done": "{done}/{total} done",
     "placeholder": "Add a task…",
     "empty": "No tasks yet.",
-    "remove": "Remove task"
+    "remove": "Remove task",
+    "carry": { "one": "Carry {count} task to next session", "other": "Carry {count} tasks to next session" },
+    "carried": { "one": "{count} task added to the next session.", "other": "{count} tasks added to the next session." }
   },
 
   "timers": {

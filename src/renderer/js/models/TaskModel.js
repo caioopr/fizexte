@@ -47,4 +47,19 @@ export class TaskModel {
     tasks.splice(index, 1);
     await this.db.save(collection);
   }
+
+  /** Unfinished tasks of a list that aren't already planned for the next session. */
+  carryable(scope) {
+    const planned = new Set(this.db.state.draftTasks.map((task) => task.text));
+    return (this.#resolve(scope).tasks ?? []).filter((task) => !task.done && !planned.has(task.text));
+  }
+
+  /** Copies the carryable tasks into the next session's list; the originals stay as they are. Returns how many. */
+  async carryOver(scope) {
+    const copies = this.carryable(scope).map(({ text }) => ({ id: uid(), text, done: false }));
+    if (!copies.length) return 0;
+    this.db.state.draftTasks.push(...copies);
+    await this.db.save('state');
+    return copies.length;
+  }
 }

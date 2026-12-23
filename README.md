@@ -106,7 +106,7 @@ Types have a color and can have subtypes, such as Study › Cybersecurity. A sub
 ### History
 
 Past sessions grouped by day, newest first, loaded in batches as you scroll. You can filter by type,
-open a session to check off or add tasks, change its types, or delete it.
+open a session to check off or add tasks, carry unfinished ones to the next session, change its types, or delete it.
 
 ![The History page with one session opened to show its tasks](docs/screenshots/history.png)
 

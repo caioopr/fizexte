@@ -9,6 +9,7 @@ const details = (s) => `<div class="hist-tasks">
     <div class="row tight"><span class="muted">${t('history.typesLabel')}</span>${chips(s.chips)}
       <button class="mini-btn" data-action="history.editTypes" data-id="${s.id}">${t('history.editTypes')}</button></div>
     ${taskPanel({ tasks: s.tasks, scope: s.taskScope })}
+    ${s.carryCount ? `<div class="row end"><button class="mini-btn" data-action="tasks.carry" data-scope="${s.taskScope}">${t('tasks.carry', { count: s.carryCount })}</button></div>` : ''}
   </div>`;
 
 const sessionRow = (s) => `<div class="hist-item">

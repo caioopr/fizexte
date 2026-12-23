@@ -112,7 +112,9 @@
     "done": "{done}/{total} feitas",
     "placeholder": "Adicionar uma tarefa…",
     "empty": "Nenhuma tarefa ainda.",
-    "remove": "Remover tarefa"
+    "remove": "Remover tarefa",
+    "carry": { "one": "Levar {count} tarefa à próxima sessão", "other": "Levar {count} tarefas à próxima sessão" },
+    "carried": { "one": "{count} tarefa adicionada à próxima sessão.", "other": "{count} tarefas adicionadas à próxima sessão." }
   },
 
   "timers": {

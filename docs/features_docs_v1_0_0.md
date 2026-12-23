@@ -79,6 +79,7 @@ For installation and a visual tour, see the [README](../README.md).
   ("Deep work finished · 52m · Work › Coding. A new tree was planted.").
 - A **summary** dialog shows the tree, the timer, the types, the duration and how many tasks were done.
   For a session you gave up, it shows a withered tree and notes that the time still counts.
+  If tasks were left unfinished, a button carries them to the next session (see [Session tasks](#4-session-tasks)).
 
 ### Closing the app during a session
 
@@ -95,6 +96,10 @@ For installation and a visual tour, see the [README](../README.md).
   - while it runs (on the Focus page and in full screen),
   - after it ends (from [History](#8-history)).
 - When a session starts, the planned tasks move into it and the planning list starts empty again.
+- **Carry N tasks to next session** copies a finished session's unticked tasks into the planned tasks.
+  - It is offered in the summary when a session ends, and in [History](#8-history) when a session is opened.
+  - The original tasks stay unticked in the past session, so a carried task counts once per session in the statistics.
+  - Tasks already in the planned list (same text) are not copied again; the button is hidden when nothing is left to carry.
 - Long lists scroll inside their box. When you add a task at the bottom of a long list, the list stays scrolled to the end so the new task is visible.
 
 ## 5. Full-screen timer
@@ -151,7 +156,7 @@ For installation and a visual tour, see the [README](../README.md).
   - the start and end times, *completed* or *gave up*, and the planned length (or *stopwatch*);
   - the duration, and a **Tasks done/total** button.
 - **Tasks done/total** opens the session to show its types, with **Edit types**, and its task list,
-  where tasks can be ticked, added and removed.
+  where tasks can be ticked, added and removed, and unfinished ones carried to the next session.
 - **×** deletes the session, after confirmation. This removes it and its tasks permanently.
 - The **type filter** (top right) shows only sessions with that type or one of its subtypes.
 - **Loading as you scroll**: the page first shows about 40 sessions, always whole days. Scrolling near the end loads the next batch.

@@ -3,6 +3,7 @@ import { t } from '../lib/i18n.js';
 import { notify, chime } from '../services/alerts.js';
 import { clockSeconds, growth, isCountdown } from '../models/FocusModel.js';
 import { STATUS, totalSeconds } from '../models/SessionModel.js';
+import { TaskModel } from '../models/TaskModel.js';
 import { MODES } from '../models/TimerModel.js';
 import {
   focusActiveView, focusIdleView, fullscreenView, noTimersView, sessionSummary, updateLiveSession,
@@ -133,6 +134,8 @@ export class FocusController {
       notify(t('focus.notifyTitle', { timer: record.timerName }), t('focus.notifyBody', { duration: formatDuration(record.durationSec), types }));
       chime();
     }
+    const scope = TaskModel.sessionScope(record.id);
+    const carryCount = this.app.models.tasks.carryable(scope).length;
     this.app.modal.open({
       title: t(completed ? 'focus.summaryComplete' : 'focus.summaryWithered'),
       body: sessionSummary({
@@ -145,6 +148,8 @@ export class FocusController {
         tasksTotal: record.tasks.length,
       }),
       cancelLabel: t('common.close'),
+      submitLabel: t('tasks.carry', { count: carryCount }),
+      onSubmit: carryCount ? () => this.app.controllers.tasks.carryOver(scope) : null,
     });
   }
 
