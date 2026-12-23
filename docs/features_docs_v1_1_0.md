@@ -1,6 +1,6 @@
-# Fizexte 1.0.0: feature documentation
+# Fizexte 1.1.0: feature documentation
 
-This document describes every feature of Fizexte 1.0.0: what it does, the rules behind it, and where its data goes.
+This document describes every feature of Fizexte 1.1.0: what it does, the rules behind it, and where its data goes.
 For installation and a visual tour, see the [README](../README.md).
 
 ## Contents

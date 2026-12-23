@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Fizexte is a Forest-style focus timer: an Electron desktop app in plain HTML/CSS/JS, with all data in JSON files.
-Feature reference: `docs/features_docs_v1_0_0.md`. Overview and code map: `README.md`.
+Feature reference: `docs/features_docs_v1_1_0.md`. Overview and code map: `README.md`.
 
 ## Commands
 
@@ -110,5 +110,5 @@ for(const k of b.keys()) if(!a.has(k)) console.log("missing in en:",k)'
 
 ## Docs
 
-When a feature changes, update `docs/features_docs_v1_0_0.md` and the README.
+When a feature changes, update `docs/features_docs_v1_1_0.md` and the README.
 README screenshots live in `docs/screenshots/` and are taken from demo data at a 1280×800 window, with the data path shown as `~/.config/Fizexte/data`.

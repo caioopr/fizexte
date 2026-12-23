@@ -1,7 +1,7 @@
 {
   "name": "fizexte",
   "productName": "Fizexte",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A simple Forest-style focus timer with session tasks and statistics. Data stored as JSON files.",
   "main": "src/main/index.js",
   "desktopName": "fizexte.desktop",

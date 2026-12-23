@@ -7,7 +7,7 @@ Built with Electron and plain HTML/CSS/JS: Electron is the only dependency, and 
 
 ![A focus session in progress: the tree grows as the countdown runs, next to the session's task list](docs/screenshots/focus-running.png)
 
-For a complete description of every feature, see **[docs/features_docs_v1_0_0.md](docs/features_docs_v1_0_0.md)**.
+For a complete description of every feature, see **[docs/features_docs_v1_1_0.md](docs/features_docs_v1_1_0.md)**.
 
 ## Download
 
@@ -215,7 +215,7 @@ scripts/
 .github/workflows/
   release.yml               checks, builds every platform, publishes releases
 docs/
-  features_docs_v1_0_0.md   every feature in detail
+  features_docs_v1_1_0.md   every feature in detail
   screenshots/              the images in this README
 ```
 
