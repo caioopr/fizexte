@@ -13,6 +13,7 @@ const i18n = require('./i18n');
 
 const RENDERER = path.join(__dirname, '..', 'renderer', 'index.html');
 const PRELOAD = path.join(__dirname, '..', 'preload', 'preload.js');
+const ICON = path.join(__dirname, '..', 'assets', 'icon.png');
 
 /** Fizexte used to be called Grove: on first run, carry over its settings and data (the old folder is left as is). */
 function adoptLegacyUserData() {
@@ -49,6 +50,7 @@ function createWindow() {
     minWidth: 420,
     minHeight: 480,
     title: 'Fizexte',
+    icon: ICON, // window and taskbar icon on Linux and Windows (macOS takes the bundle's)
     backgroundColor: '#e6dfc8',
     autoHideMenuBar: true,
     webPreferences: { preload: PRELOAD, contextIsolation: true, nodeIntegration: false },

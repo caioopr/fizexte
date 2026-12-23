@@ -9,7 +9,31 @@ Built with Electron and plain HTML/CSS/JS: Electron is the only dependency, and 
 
 For a complete description of every feature, see **[docs/features_docs_v1_0_0.md](docs/features_docs_v1_0_0.md)**.
 
-## Run
+## Download
+
+Ready-to-run builds for Linux, Windows and macOS (x64 and Apple silicon / arm64) are on the
+[Releases page](https://github.com/caioopr/fizexte/releases). Unpack the archive and run:
+
+| System | File | Start |
+|---|---|---|
+| Linux | `Fizexte-<version>-linux-<arch>.tar.gz` | `./install.sh` once, then *Fizexte* in the applications menu (or `./fizexte`) |
+| Windows | `Fizexte-<version>-windows-<arch>.zip` | `Fizexte.exe` |
+| macOS | `Fizexte-<version>-macos-<arch>.zip` | `Fizexte.app` (`arm64` for Apple silicon, `x64` for Intel Macs) |
+
+The builds aren't signed by a registered developer, so the system warns the first time you open them:
+- **Windows** (SmartScreen): *More info* → *Run anyway*.
+- **macOS**: open it once, then go to *System Settings → Privacy & Security* and click *Open Anyway*.
+- **Linux**: the `fizexte` launcher turns Chromium's sandbox off when the system doesn't allow it
+  (for example on Ubuntu 24.04, which restricts unprivileged user namespaces), instead of failing to start.
+
+On Linux, desktops don't open a shell script on a double click, so the archive has an `install.sh`: it adds Fizexte, with its icon,
+to your applications menu (a `.desktop` entry in `~/.local/share/applications`, for your user only, pointing at the folder).
+From there it opens with a click and can be pinned to the dock. Put the folder somewhere permanent first, for example
+`~/.local/opt/Fizexte`, and run `install.sh` again if you move it. `./install.sh --uninstall` removes the entry; your data stays.
+
+Each release also has a `SHA256SUMS.txt` to check the downloads against.
+
+## Run from source
 
 ```bash
 npm install
@@ -31,6 +55,25 @@ To try the app with about four months of made-up sessions, without touching your
 ```bash
 npm run demo          # creates demo-data/ the first time, then opens Fizexte on it
 npm run demo:reset    # rebuilds demo-data/ with dates ending today
+```
+
+### Packaging and releases
+
+`npm run package` builds a ready-to-run archive in `dist/` for the operating system and CPU architecture it runs on. It downloads the matching Electron runtime
+(checked against Electron's published checksums) and leaves `node_modules` as it is.
+For another CPU architecture, set `ELECTRON_INSTALL_ARCH`, for example `ELECTRON_INSTALL_ARCH=arm64 npm run package`.
+Windows packages must be built on Windows and macOS packages on a Mac.
+
+The [Release workflow](.github/workflows/release.yml) builds all six packages on GitHub Actions:
+1. It first checks every file's syntax and that both translation files have the same keys.
+2. Pushing a tag `v<version>` that matches `package.json` publishes a GitHub release with the archives and their checksums.
+   A tag with a suffix, such as `v1.1.0-beta.1`, publishes a pre-release.
+3. Running it by hand (*Actions → Release → Run workflow*) builds everything without publishing; the archives are attached to the run.
+
+```bash
+# after setting "version": "1.0.1" in package.json and committing
+git tag v1.0.1
+git push origin main v1.0.1
 ```
 
 ## Features at a glance
@@ -142,6 +185,7 @@ src/
     exporters/              CSV, XLSX and zip writers
     ipc/registerIpc.js      IPC channels → services; native dialogs live here
     util/                   atomic file writes, timestamps
+  assets/icon.png           app icon (window, taskbar, Linux applications menu)
   locales/                  en.json, pt-BR.json: every piece of text in the app
   shared/translate.mjs      the lookup/placeholder/plural function, used by both processes
   preload/preload.js        the only bridge to the page: window.fizexte
@@ -154,6 +198,9 @@ src/
     js/lib/, js/services/   helpers (i18n, dates, locale-aware formatting, DOM escaping) and the IPC/alert wrappers
 scripts/
   demo.js, demo/            mock-data generator and launcher for npm run demo
+  package.js                builds the ready-to-run archive for npm run package (Linux: also install.sh)
+.github/workflows/
+  release.yml               checks, builds every platform, publishes releases
 docs/
   features_docs_v1_0_0.md   every feature in detail
   screenshots/              the images in this README

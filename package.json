@@ -4,11 +4,13 @@
   "version": "1.0.0",
   "description": "A simple Forest-style focus timer with session tasks and statistics. Data stored as JSON files.",
   "main": "src/main/index.js",
+  "desktopName": "fizexte.desktop",
   "scripts": {
     "start": "electron . --no-sandbox",
     "start:sandboxed": "electron .",
     "demo": "node scripts/demo.js",
-    "demo:reset": "node scripts/demo.js --reset"
+    "demo:reset": "node scripts/demo.js --reset",
+    "package": "node scripts/package.js"
   },
   "license": "MIT",
   "devDependencies": {

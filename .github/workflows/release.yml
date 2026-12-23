@@ -1,0 +1,141 @@
+# Builds Fizexte for Linux, Windows and macOS (x64 and arm64) and publishes a GitHub release.
+#
+#   Release:  bump "version" in package.json, commit, then push a matching tag:
+#               git tag v1.0.1 && git push origin v1.0.1
+#             A tag with a suffix (v1.1.0-beta.1) makes a pre-release.
+#   Test run: Actions → Release → Run workflow. It builds everything and attaches the
+#             archives to the run as artifacts, without publishing a release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="v$(node -p 'require("./package.json").version')"
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - name: Syntax check
+        run: |
+          status=0
+          for f in $(find src/renderer/js -name '*.js') src/shared/translate.mjs; do
+            node --check --input-type=module < "$f" || { echo "::error file=$f::Syntax error"; status=1; }
+          done
+          for f in $(find src/main src/preload scripts -name '*.js'); do
+            node --check "$f" || { echo "::error file=$f::Syntax error"; status=1; }
+          done
+          exit $status
+
+      - name: Translations have the same keys and placeholders
+        run: |
+          node -e '
+            const flat = (o, p = "") => Object.entries(o).flatMap(([k, v]) =>
+              v && typeof v === "object" && !Array.isArray(v) ? flat(v, p + k + ".") : [[p + k, v]]);
+            const placeholders = (s) => JSON.stringify((String(s).match(/\{\w+\}/g) || []).filter((x) => x !== "{count}").sort());
+            const en = new Map(flat(require("./src/locales/en.json")));
+            const pt = new Map(flat(require("./src/locales/pt-BR.json")));
+            const problems = [];
+            for (const k of en.keys()) {
+              if (!pt.has(k)) problems.push(`missing in pt-BR: ${k}`);
+              else if (placeholders(en.get(k)) !== placeholders(pt.get(k))) problems.push(`placeholders differ: ${k}`);
+            }
+            for (const k of pt.keys()) if (!en.has(k)) problems.push(`missing in en: ${k}`);
+            problems.forEach((p) => console.log(`::error::${p}`));
+            process.exit(problems.length ? 1 : 0);'
+
+  build:
+    name: Build ${{ matrix.os }} ${{ matrix.arch }}
+    needs: check
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: linux, arch: x64, runner: ubuntu-latest }
+          - { os: linux, arch: arm64, runner: ubuntu-latest }
+          - { os: windows, arch: x64, runner: windows-latest }
+          - { os: windows, arch: arm64, runner: windows-latest }
+          - { os: macos, arch: arm64, runner: macos-latest }
+          - { os: macos, arch: x64, runner: macos-latest }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      # Downloads the Electron runtime for the target architecture and archives the app into dist/.
+      - run: npm run package
+        env:
+          ELECTRON_INSTALL_ARCH: ${{ matrix.arch }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fizexte-${{ matrix.os }}-${{ matrix.arch }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+          if-no-files-found: error
+          compression-level: 0 # the archives are already compressed
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: fizexte-*
+          merge-multiple: true
+          path: dist
+
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # A re-run: replace the files of the existing release.
+            gh release upload "$TAG" dist/* --clobber
+          else
+            prerelease=""
+            case "$TAG" in *-*) prerelease="--prerelease" ;; esac
+            gh release create "$TAG" dist/* --verify-tag --generate-notes --title "Fizexte ${TAG#v}" $prerelease
+          fi

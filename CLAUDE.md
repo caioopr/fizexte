@@ -7,10 +7,15 @@ Feature reference: `docs/features_docs_v1_0_0.md`. Overview and code map: `READM
 
 ```bash
 npm install
-npm start               # electron . --no-sandbox (Linux: chrome-sandbox isn't root-owned here)
+npm start               # electron . --no-sandbox (on Linux, npm's chrome-sandbox isn't root-owned)
 npm run demo            # opens the app on demo-data/ (mock data, generated if missing)
 npm run demo:reset      # regenerates demo-data/ with dates ending today
+npm run package         # ready-to-run archive in dist/ (ELECTRON_INSTALL_ARCH=arm64 for another CPU)
 ```
+
+Releases: `.github/workflows/release.yml` runs the checks below, builds Linux/Windows/macOS × x64/arm64, and publishes
+a GitHub release when a tag `v<version>` matching `package.json` is pushed. Keep its checks in step with the ones here.
+`scripts/package.js` copies only `src/` and a trimmed `package.json` into the app; a new top-level runtime folder must be added there.
 
 There is no build step, no linter and no test suite. Before finishing a change:
 
